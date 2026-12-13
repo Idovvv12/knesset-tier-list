@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avengers: Doomsday cast tier list</title>
+<meta name="claude:search" content="A Hebrew, right-to-left drag-and-drop tier list maker loaded with the 35 confirmed cast members of Avengers: Doomsday (2026), by full Hebrew name, character and team. Drag names and photos from the unranked pool into colored tiers; click a photo to enlarge it (S red, A blue, B orange and more), rename, recolor, reorder, add or delete tiers, search and filter by team. Works like TierMaker, with undo and copy-as-text.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5fa,#0d121c);--ink:light-dark(#111827,#e8ecf4);--zone:light-dark(#e6eaf3,#151c2a);--card:light-dark(#fff,#1e2738);--line:light-dark(#d3d9e6,#2a3448);--blue:#0038b8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:20px 16px 18px}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0 0 14px;opacity:.9}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input[type=search]{font:inherit;font-size:16px;min-height:44px;border-radius:8px}
+button{border:0;padding:0 14px;cursor:pointer;background:#fff;color:var(--blue);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button.ghost{background:transparent;color:#fff;border:1px solid #ffffff80}
+button.warn{background:#e5484d;color:#fff}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+main{padding:16px}
+#tiers{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--line);display:grid;gap:1px}
+.tier{display:grid;grid-template-columns:110px minmax(0,1fr) auto;background:var(--zone)}
+.lab{display:grid;place-items:center;padding:8px;font-weight:800;font-size:22px;text-align:center;line-height:1.1;overflow-wrap:anywhere}
+.lab span{outline:none;padding:2px 6px;border-radius:4px;cursor:text;min-width:1ch}
+.lab span:focus{background:#0002}
+.zone{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:8px;min-height:76px}
+.ctl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px 6px;background:var(--card)}
+.ctl button{background:transparent;color:var(--ink);min-height:36px;min-width:44px;padding:0;font-size:18px}
+.handle{cursor:grab;touch-action:none}
+.ctl input{width:40px;height:32px;border:0;padding:0;background:none;cursor:pointer}
+.card{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--pc);border-radius:7px;padding:4px;padding-inline-end:10px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;line-height:1.2;font-size:15px;font-weight:600}
+.card small{display:block;font-size:13px;font-weight:400;opacity:.7}
+.card img,.ini{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:none;background:var(--zone);cursor:zoom-in}
+.card img:hover,.card .ini:hover{outline:2px solid var(--pc);outline-offset:1px}
+dialog{border:0;border-radius:14px;padding:14px;width:min(92vw,460px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0008}
+dialog::backdrop{background:#000c}
+#lbpic img,#lbpic .ini{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:10px;cursor:default;outline:0}
+#lbpic .ini{aspect-ratio:3/4;font-size:72px;border-radius:10px}
+#lb figure{margin:0}#lb figcaption{margin-top:10px}#lb b{display:block;font-size:24px;line-height:1.15}#lb small{display:block;font-size:13px;opacity:.65;margin-top:4px}
+.lbnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.lbnav button,.lbx{background:var(--zone);color:var(--ink);border:1px solid var(--line)}
+.lbx{position:absolute;inset-inline-end:22px;top:22px;min-width:44px;background:#000a;color:#fff;border:0;font-size:18px}
+.ini{display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff;background:var(--pc)}
+#credits{column-width:260px;column-gap:20px;margin:8px 0 0;padding:0;list-style:none}
+#credits li{break-inside:avoid;margin-bottom:4px}
+summary{cursor:pointer;min-height:32px}
+.card.hide{display:none}
+#tiers,.olt{counter-reset:n}
+body.nonum .card::before{content:none!important}
+[hidden]{display:none!important}
+#tiers .card::before,.olz .card::before{counter-increment:n;content:counter(n);flex:none;min-width:22px;height:22px;padding:0 4px;border-radius:11px;background:var(--pc);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+#online{display:none;padding-bottom:30px}
+body.ol main,body.ol .bar button:not(#onl):not(#nums){display:none}
+body.ol #online{display:block}
+#online h3{margin:18px 0 8px;font-size:19px}
+.olhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.olhead b{font-size:18px}
+.olb{background:var(--blue);color:#fff}
+.olb2{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.olmsg{padding:10px 12px;border-radius:8px;background:var(--zone);margin:10px 0}
+.ollast{opacity:.8;margin:4px 0 10px}
+.olps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.olp{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.olp.on{border-color:var(--blue);box-shadow:0 0 0 2px #3b82f655}
+.chip{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:6px;font-weight:800;color:#111;background:var(--zone)}
+.olcur{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.olcur img,.olcur .ini{width:130px;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:10px;font-size:44px}
+.olcur .nm{font-size:24px;font-weight:800}.olcur small{display:block;opacity:.7;font-size:15px}
+.oltbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.oltb{min-width:58px;min-height:58px;font-size:24px;font-weight:800;border-radius:10px;border:3px solid transparent}
+.oltb.on{border-color:var(--ink);transform:scale(1.08)}
+.olt{border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.oltr{display:grid;grid-template-columns:72px minmax(0,1fr);border-top:1px solid var(--line)}.oltr:first-child{border:0}
+.olz{display:flex;flex-wrap:wrap;gap:6px;padding:8px;min-height:62px;align-content:flex-start;background:var(--zone)}
+.olz .card{cursor:default}
+.olgrid{display:grid;gap:16px}@media(min-width:1000px){.olgrid{grid-template-columns:1fr 1fr}}
+#online .picks{max-width:560px}
+.pick.on{border-color:var(--blue);box-shadow:0 0 0 3px #3b82f655}
+.olopt{display:flex;flex-direction:column;align-items:center;gap:3px;width:64px}
+.olwho{font-size:12px;line-height:1.2;text-align:center;overflow-wrap:anywhere;opacity:.85}
+.pick .olwho{font-size:14px;font-weight:700;opacity:1;min-height:17px}
+#olshare,#olnamebox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 4px}
+#ollink,#olname{flex:1 1 220px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;min-height:44px;border-radius:8px;font:inherit;font-size:16px;direction:ltr;text-align:right}
+#olname{direction:rtl;flex:0 1 260px}
+.olrr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.olb2.on{border-color:var(--blue);box-shadow:0 0 0 2px #3b82f655}
+#tiers .card.sortable-drag::before{content:none}
+#duel{width:min(94vw,640px);text-align:center}
+#duel h3{margin:0 0 4px;font-size:22px}#duel p{margin:0 0 12px;opacity:.7;font-size:14px}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;flex-direction:column;gap:6px;padding:8px;background:var(--zone);color:var(--ink);border:2px solid var(--line);border-radius:12px;font-size:17px;font-weight:700;line-height:1.2}
+.pick:hover,.pick:focus-visible{border-color:var(--blue);outline:0;transform:translateY(-2px)}
+.pick img,.pick .ini{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 20%;border-radius:8px;font-size:56px}
+.pick small{font-size:13px;font-weight:400;opacity:.7}
+#duelx{margin-top:12px;background:var(--zone);color:var(--ink);border:1px solid var(--line)}
+.sortable-ghost{opacity:.35}
+.sortable-chosen{box-shadow:0 6px 18px #0004}
+.sortable-drag{opacity:.95!important;transform:rotate(2deg);box-shadow:0 10px 24px #0005}
+body.dragging,body.dragging *{cursor:grabbing!important}
+body.dragging .zone{outline:2px dashed #0038b833;outline-offset:-4px}
+h2{font-size:20px;margin:6px 0 8px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+h2 small{font-size:15px;font-weight:400;opacity:.7}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.filters input,.filters select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.filters input{flex:1 1 220px}
+#dock{margin-top:8px}
+#pool{border:1px dashed var(--line);border-radius:10px;background:var(--zone);min-height:96px;max-height:45vh;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}#dock{margin:0;position:sticky;top:8px;max-height:calc(100vh - 16px);display:flex;flex-direction:column}#pool{flex:1;max-height:none}}
+.note{font-size:13px;opacity:.7;margin:10px 0 0}
+@media(min-width:601px){.ctl{flex-direction:row}}
+@media(max-width:600px){.tier{grid-template-columns:72px minmax(0,1fr) auto}.lab{font-size:17px}.card{font-size:14px}.ctl{gap:0}.ctl button{min-height:30px}.ctl input{height:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>דירוג הקאסט של Avengers: Doomsday</h1>
+  <p>כל 35 השחקנים שהוכרזו לסרט. גררו שמות לדרגים, לחצו על תמונה כדי להגדיל אותה, על ⚖ כדי למיין דרג בבחירה בין שניים, ולחצו על שם הדרג כדי לשנות אותו.</p>
+  <div class="bar">
+    <button id="onl">🌐 משחק אונליין</button>
+    <button id="nums" class="ghost" aria-pressed="true" title="מספור 1 עד 35 לפי הסדר בטבלה">🔢 מספרים</button>
+    <button id="add">+ הוספת דרג</button>
+    <button id="undo" class="ghost" disabled>ביטול פעולה</button>
+    <button id="copy" class="ghost">העתקה כטקסט</button>
+    <button id="clear" class="ghost">איפוס שיבוצים</button>
+    <button id="reset" class="ghost">איפוס דרגים</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div><div id="tiers"></div>
+  <p class="note">הליהוק נכון ל-13 בדצמבר 2026 (Disney+‏, Marvel Watchlist ו-Cosmic Book News). ייתכן שיש בסרט עוד דמויות שלא הוכרזו. גררו את הידית ⋮⋮ כדי לשנות את סדר הדרגים. הדירוג נשמר בדפדפן הזה.</p>
+  <details class="note"><summary>קרדיט לתמונות (ויקישיתוף)</summary><ul id="credits"></ul></details></div>
+  <section id="dock">
+  <h2>לא מדורגים <small id="count"></small></h2>
+  <div class="filters">
+    <input type="search" id="q" placeholder="חיפוש שחקן, דמות או קבוצה" aria-label="חיפוש שחקנים">
+    <select id="party" aria-label="סינון לפי קבוצה"><option value="">כל הקבוצות</option></select>
+  </div>
+  <div id="pool" class="zone" data-id="pool"></div>
+  </section>
+</main>
+<section id="online" class="wrap">
+  <div id="olshare" hidden><label for="ollink">הקישור לחדר, לשלוח לחברים:</label><input id="ollink" readonly><button id="olcopy" class="olb2">שיתוף הקישור</button></div>
+  <p id="olnamebox" hidden><label for="olname">השם שלך:</label><input id="olname" maxlength="24" autocomplete="nickname"></p>
+  <div id="olbody"></div>
+</section>
+<dialog id="lb" aria-label="תמונה מוגדלת">
+  <button class="lbx" id="lbx" aria-label="סגירה">✕</button>
+  <figure><div id="lbpic"></div><figcaption><b id="lbn"></b><span id="lbp"></span><small id="lbc"></small></figcaption></figure>
+  <div class="lbnav"><button id="lbprev">→ הקודם</button><span id="lbi"></span><button id="lbnext">הבא ←</button></div>
+</dialog>
+<dialog id="duel" aria-labelledby="duelt">
+  <h3 id="duelt"></h3><p id="duelp"></p>
+  <div class="picks"><button class="pick" id="pickR"></button><button class="pick" id="pickL"></button></div>
+  <button id="duelx">ביטול (בלי שינוי)</button>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js"></script>
+<script>
+{
+const P = {
+  "Doom":["#166534",["Robert Downey Jr."]],
+  "Avengers":["#1d4ed8",["Chris Evans", "Chris Hemsworth", "Anthony Mackie", "Paul Rudd", "Kathryn Newton", "Danny Ramirez", "Simu Liu", "Hayley Atwell", "Hailee Steinfeld", "Iman Vellani"]],
+  "Loki":["#15803d",["Tom Hiddleston", "Owen Wilson"]],
+  "New Avengers":["#0f172a",["Florence Pugh", "Sebastian Stan", "David Harbour", "Wyatt Russell", "Hannah John-Kamen", "Lewis Pullman"]],
+  "Wakanda":["#7c3aed",["Letitia Wright", "Winston Duke", "Tenoch Huerta", "Mabel Cadena"]],
+  "Fantastic Four":["#0284c7",["Pedro Pascal", "Vanessa Kirby", "Joseph Quinn", "Ebon Moss-Bachrach"]],
+  "X-Men":["#ca8a04",["Patrick Stewart", "Ian McKellen", "James Marsden", "Kelsey Grammer", "Alan Cumming", "Rebecca Romijn", "Channing Tatum"]],
+  "Other":["#525252",["Sandra Hüller"]]
+};
+const HE = {"Robert Downey Jr.": "רוברט דאוני ג'וניור", "Chris Evans": "כריס אוונס", "Chris Hemsworth": "כריס המסוורת'", "Anthony Mackie": "אנתוני מאקי", "Paul Rudd": "פול ראד", "Kathryn Newton": "קתרין ניוטון", "Danny Ramirez": "דני רמירס", "Simu Liu": "סימו ליו", "Hayley Atwell": "היילי אטוול", "Hailee Steinfeld": "היילי סטיינפלד", "Iman Vellani": "אימאן ולאני", "Tom Hiddleston": "טום הידלסטון", "Owen Wilson": "אוון וילסון", "Florence Pugh": "פלורנס פיו", "Sebastian Stan": "סבסטיאן סטן", "David Harbour": "דייוויד הארבור", "Wyatt Russell": "וויאט ראסל", "Hannah John-Kamen": "האנה ג'ון-קיימן", "Lewis Pullman": "לואיס פולמן", "Letitia Wright": "לטישה רייט", "Winston Duke": "וינסטון דיוק", "Tenoch Huerta": "טנוך הוארטה מחיה", "Mabel Cadena": "מאבל קדנה", "Pedro Pascal": "פדרו פסקל", "Vanessa Kirby": "ונסה קירבי", "Joseph Quinn": "ג'וזף קווין", "Ebon Moss-Bachrach": "אבון מוס-בכרך", "Patrick Stewart": "פטריק סטיוארט", "Ian McKellen": "איאן מקלן", "James Marsden": "ג'יימס מרסדן", "Kelsey Grammer": "קלסי גרמר", "Alan Cumming": "אלן קאמינג", "Rebecca Romijn": "רבקה רומיין", "Channing Tatum": "צ'אנינג טייטום", "Sandra Hüller": "סנדרה הילר"};
+const ROLE = {"Robert Downey Jr.": "ויקטור פון דום / דוקטור דום", "Chris Evans": "סטיב רוג'רס", "Chris Hemsworth": "ת'ור", "Anthony Mackie": "סם וילסון / קפטן אמריקה", "Paul Rudd": "סקוט לאנג / אנט-מן", "Kathryn Newton": "קסי לאנג", "Danny Ramirez": "חואקין טורס / הבז", "Simu Liu": "שאנג-צ'י", "Hayley Atwell": "פגי קרטר", "Hailee Steinfeld": "קייט בישופ", "Iman Vellani": "קמאלה חאן / מיז מארוול", "Tom Hiddleston": "לוקי", "Owen Wilson": "מוביוס", "Florence Pugh": "ילנה בלובה", "Sebastian Stan": "באקי בארנס / חייל החורף", "David Harbour": "אלכסיי שוסטקוב / השומר האדום", "Wyatt Russell": "ג'ון ווקר / הסוכן האמריקאי", "Hannah John-Kamen": "אווה סטאר / גוסט", "Lewis Pullman": "בוב ריינולדס / סנטרי", "Letitia Wright": "שורי / הפנתר השחור", "Winston Duke": "מ'באקו", "Tenoch Huerta": "נמור", "Mabel Cadena": "נמורה", "Pedro Pascal": "ריד ריצ'רדס / מיסטר פנטסטיק", "Vanessa Kirby": "סו סטורם / האישה הבלתי נראית", "Joseph Quinn": "ג'וני סטורם / הלפיד האנושי", "Ebon Moss-Bachrach": "בן גרים / הדבר", "Patrick Stewart": "צ'ארלס קסבייר / פרופסור X", "Ian McKellen": "אריק לנשר / מגנטו", "James Marsden": "סקוט סאמרס / סייקלופס", "Kelsey Grammer": "הנק מקוי / ביסט", "Alan Cumming": "קורט וגנר / נייטקרולר", "Rebecca Romijn": "רייבן דרקהולם / מיסטיק", "Channing Tatum": "רמי לבו / גמביט", "Sandra Hüller": "תפקיד שעוד לא נחשף"};
+const PH = {"Doom": "הנבל", "Avengers": "הנוקמים ובני בריתם", "Loki": "לוקי וה-TVA", "New Avengers": "הנוקמים החדשים", "Wakanda": "וואקנדה וטלוקאן", "Fantastic Four": "ארבעת המופלאים", "X-Men": "אקס-מן", "Other": "תפקיד סודי"};
+const IMG = {"Robert Downey Jr.": "av-img/robert-downey-jr.jpg", "Chris Evans": "av-img/chris-evans.jpg", "Chris Hemsworth": "av-img/chris-hemsworth.jpg", "Anthony Mackie": "av-img/anthony-mackie.jpg", "Paul Rudd": "av-img/paul-rudd.jpg", "Kathryn Newton": "av-img/kathryn-newton.jpg", "Danny Ramirez": "av-img/danny-ramirez.jpg", "Simu Liu": "av-img/simu-liu.jpg", "Hayley Atwell": "av-img/hayley-atwell.jpg", "Hailee Steinfeld": "av-img/hailee-steinfeld.jpg", "Iman Vellani": "av-img/iman-vellani.jpg", "Tom Hiddleston": "av-img/tom-hiddleston.jpg", "Owen Wilson": "av-img/owen-wilson.jpg", "Florence Pugh": "av-img/florence-pugh.jpg", "Sebastian Stan": "av-img/sebastian-stan.jpg", "David Harbour": "av-img/david-harbour.jpg", "Wyatt Russell": "av-img/wyatt-russell.jpg", "Hannah John-Kamen": "av-img/hannah-john-kamen.jpg", "Lewis Pullman": "av-img/lewis-pullman.jpg", "Letitia Wright": "av-img/letitia-wright.jpg", "Winston Duke": "av-img/winston-duke.jpg", "Tenoch Huerta": "av-img/tenoch-huerta.jpg", "Mabel Cadena": "av-img/mabel-cadena.jpg", "Pedro Pascal": "av-img/pedro-pascal.jpg", "Vanessa Kirby": "av-img/vanessa-kirby.jpg", "Joseph Quinn": "av-img/joseph-quinn.jpg", "Ebon Moss-Bachrach": "av-img/ebon-moss-bachrach.jpg", "Patrick Stewart": "av-img/patrick-stewart.jpg", "Ian McKellen": "av-img/ian-mckellen.jpg", "James Marsden": "av-img/james-marsden.jpg", "Kelsey Grammer": "av-img/kelsey-grammer.jpg", "Alan Cumming": "av-img/alan-cumming.jpg", "Rebecca Romijn": "av-img/rebecca-romijn.jpg", "Channing Tatum": "av-img/channing-tatum.jpg", "Sandra Hüller": "av-img/sandra-huller.jpg"};
+const LG = {"Robert Downey Jr.": "av-img/lg/robert-downey-jr.jpg", "Chris Evans": "av-img/lg/chris-evans.jpg", "Chris Hemsworth": "av-img/lg/chris-hemsworth.jpg", "Anthony Mackie": "av-img/lg/anthony-mackie.jpg", "Paul Rudd": "av-img/lg/paul-rudd.jpg", "Kathryn Newton": "av-img/lg/kathryn-newton.jpg", "Danny Ramirez": "av-img/lg/danny-ramirez.jpg", "Simu Liu": "av-img/lg/simu-liu.jpg", "Hayley Atwell": "av-img/lg/hayley-atwell.jpg", "Hailee Steinfeld": "av-img/lg/hailee-steinfeld.jpg", "Iman Vellani": "av-img/lg/iman-vellani.jpg", "Tom Hiddleston": "av-img/lg/tom-hiddleston.jpg", "Owen Wilson": "av-img/lg/owen-wilson.jpg", "Florence Pugh": "av-img/lg/florence-pugh.jpg", "Sebastian Stan": "av-img/lg/sebastian-stan.jpg", "David Harbour": "av-img/lg/david-harbour.jpg", "Wyatt Russell": "av-img/lg/wyatt-russell.jpg", "Hannah John-Kamen": "av-img/lg/hannah-john-kamen.jpg", "Lewis Pullman": "av-img/lg/lewis-pullman.jpg", "Letitia Wright": "av-img/lg/letitia-wright.jpg", "Winston Duke": "av-img/lg/winston-duke.jpg", "Tenoch Huerta": "av-img/lg/tenoch-huerta.jpg", "Mabel Cadena": "av-img/lg/mabel-cadena.jpg", "Pedro Pascal": "av-img/lg/pedro-pascal.jpg", "Vanessa Kirby": "av-img/lg/vanessa-kirby.jpg", "Joseph Quinn": "av-img/lg/joseph-quinn.jpg", "Ebon Moss-Bachrach": "av-img/lg/ebon-moss-bachrach.jpg", "Patrick Stewart": "av-img/lg/patrick-stewart.jpg", "Ian McKellen": "av-img/lg/ian-mckellen.jpg", "James Marsden": "av-img/lg/james-marsden.jpg", "Kelsey Grammer": "av-img/lg/kelsey-grammer.jpg", "Alan Cumming": "av-img/lg/alan-cumming.jpg", "Rebecca Romijn": "av-img/lg/rebecca-romijn.jpg", "Channing Tatum": "av-img/lg/channing-tatum.jpg", "Sandra Hüller": "av-img/lg/sandra-huller.jpg"};
+const CR = [["Robert Downey Jr.", "PhilipRomano", "CC BY-SA 4.0"], ["Chris Evans", "Sara Komatsu", "CC BY-SA 4.0"], ["Chris Hemsworth", "Kevin Paul", "CC BY 4.0"], ["Anthony Mackie", "Quejaytee", "CC BY 4.0"], ["Paul Rudd", "Bryan Berlin", "CC BY-SA 4.0"], ["Kathryn Newton", "4DX", "CC BY 3.0"], ["Danny Ramirez", "SWinxy", "CC BY 4.0"], ["Simu Liu", "Gage Skidmore", "CC BY-SA 3.0"], ["Hayley Atwell", "Harald Krichel", "CC BY-SA 4.0"], ["Hailee Steinfeld", "Gage Skidmore", "CC BY-SA 3.0"], ["Iman Vellani", "VOA Urdu", "Public domain"], ["Tom Hiddleston", "Kevin Payravi", "CC BY-SA 4.0"], ["Owen Wilson", "PhilipRomano", "CC BY-SA 4.0"], ["Florence Pugh", "Marlene Landu", "CC BY-SA 4.0"], ["Sebastian Stan", "Harald Krichel", "CC BY-SA 4.0"], ["David Harbour", "PelucheEn ElEstuche", "CC BY 3.0"], ["Wyatt Russell", "JaceMerlyn", "CC BY-SA 4.0"], ["Hannah John-Kamen", "joyparris", "CC BY 3.0"], ["Lewis Pullman", "Kevin Paul", "CC BY 4.0"], ["Letitia Wright", "Duk3L1xon", "CC BY-SA 4.0"], ["Winston Duke", "Zach Catanzareti Photo", "CC BY 2.0"], ["Tenoch Huerta", "Kevin Payravi", "CC BY-SA 4.0"], ["Mabel Cadena", "Ricardogarcia10", "CC0"], ["Pedro Pascal", "Bryan Berlin", "CC BY-SA 4.0"], ["Vanessa Kirby", "Jay Dixit", "CC BY-SA 4.0"], ["Joseph Quinn", "Gage Skidmore", "CC BY-SA 3.0"], ["Ebon Moss-Bachrach", "Amy Hecht", "CC BY-SA 4.0"], ["Patrick Stewart", "Kingkongphoto & www.celebrity-photos.com from Laurel  Maryland, USA", "CC BY-SA 2.0"], ["Ian McKellen", "Gage Skidmore", "CC BY-SA 2.0"], ["James Marsden", "Gage Skidmore", "CC BY-SA 3.0"], ["Kelsey Grammer", "Exchanges Photos", "CC0"], ["Alan Cumming", "Scottish Government", "CC BY 2.0"], ["Rebecca Romijn", "Gage Skidmore", "CC BY-SA 3.0"], ["Channing Tatum", "Harald Krichel", "CC BY-SA 4.0"], ["Sandra Hüller", "Raph_PH", "CC BY 2.0"]];
+const ALL = Object.entries(P).flatMap(([p,[,m]])=>m.map(n=>({n,p})));
+const PARTY = Object.fromEntries(ALL.map(x=>[x.n,x.p]));
+const DEF = [['S','#ff4d4f'],['A','#3b82f6'],['B','#ff9f1c'],['C','#ffd60a'],['D','#4ade80'],['F','#a3a3a3']];
+const KEY = 'avengers-doomsday-tierlist';
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh = ()=>({tiers:DEF.map(([label,color],i)=>({id:'t'+i+Date.now(),label,color,items:[]}))});
+const ink = hex=>{const v=parseInt(hex.slice(1),16),r=v>>16,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#111':'#fff'};
+
+let state;
+try{
+  const s = JSON.parse(localStorage.getItem(KEY));
+  const seen = new Set();
+  s.tiers.forEach(t=>{t.items=t.items.filter(n=>PARTY[n]&&!seen.has(n)&&seen.add(n))});
+  state = s;
+}catch(e){state = fresh()}
+
+const hist = [];
+const save = ()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const snap = ()=>{hist.push(JSON.stringify(state));if(hist.length>100)hist.shift();$('#undo').disabled=false};
+const change = fn=>{snap();fn();save();render()};
+
+const ini = n=>HE[n].split(/[\s-]+/).filter(Boolean).map(w=>w[0]).filter((c,i,a)=>i===0||i===a.length-1).join('');
+const pic = n=>IMG[n]?`<img src="${esc(IMG[n])}" alt="" loading="lazy" draggable="false">`:`<span class="ini" aria-hidden="true">${esc(ini(n))}</span>`;
+const card = n=>`<div class="card" data-n="${esc(n)}" style="--pc:${P[PARTY[n]][0]}">${pic(n)}<span>${esc(HE[n])}<small>${esc(ROLE[n])}</small></span></div>`;
+// Sortable 1.15 places items with left-to-right math (first/last-row checks, half-card sides),
+// which scrambles swaps in a right-to-left list. This plugin takes over the placement:
+// the item goes before the first card whose row is below the pointer, or that is on the
+// pointer's row with its middle left of the pointer.
+function RtlPlace(){}
+RtlPlace.pluginName='rtl';
+RtlPlace.prototype.dragOverValid=function(a){ this.place(a); a.cancel(); }; // cancel last: completed() resets the flag
+RtlPlace.prototype.place=function({sortable,dragEl,originalEvent:e,completed,changed}){
+  const el=sortable.el, x=e.clientX, y=e.clientY;
+  const ref=[...el.children].find(c=>{
+    if(c===dragEl||!c.offsetParent)return false;
+    const r=c.getBoundingClientRect();
+    return y<r.top || (y<=r.bottom && x>r.left+r.width/2);
+  })||null;
+  if(dragEl.parentNode===el && (ref?dragEl.nextElementSibling===ref:!dragEl.nextElementSibling))return completed(false);
+  const from=Sortable.get(dragEl.parentNode);
+  sortable.captureAnimationState(); if(from&&from!==sortable)from.captureAnimationState();
+  el.insertBefore(dragEl,ref); changed(); completed(true);
+};
+Sortable.mount(RtlPlace);
+let sorts = [], dragSnap, lastDrag = 0;
+
+function render(){
+  sorts.forEach(s=>s.destroy());
+  $('#tiers').innerHTML = state.tiers.map(t=>`<div class="tier" data-id="${esc(t.id)}">
+    <div class="lab" style="background:${esc(t.color)};color:${ink(t.color)}"><span contenteditable="plaintext-only" spellcheck="false" aria-label="שם הדרג">${esc(t.label)}</span></div>
+    <div class="zone" data-id="${esc(t.id)}">${t.items.map(card).join('')}</div>
+    <div class="ctl"><button class="duel" aria-label="מיון הדרג בהשוואות" title="מיון בהשוואות: בוחרים מי עדיף מבין שניים" ${t.items.length<2?'disabled':''}>⚖</button><button class="handle" aria-label="גרירה לשינוי סדר" title="גרירה לשינוי סדר">⋮⋮</button><input type="color" value="${esc(t.color)}" aria-label="צבע הדרג"><button class="del" aria-label="מחיקת דרג" title="מחיקת דרג">✕</button></div>
+  </div>`).join('');
+  const ranked = new Set(state.tiers.flatMap(t=>t.items));
+  const left = ALL.filter(x=>!ranked.has(x.n));
+  $('#pool').innerHTML = left.map(x=>card(x.n)).join('');
+  $('#count').textContent = `נותרו ${left.length} מתוך ${ALL.length}`;
+  filter();
+  // forceFallback: same drag engine for mouse and touch, and auto-scroll works while dragging
+  const opts = {group:'m',animation:150,delay:180,delayOnTouchOnly:true,touchStartThreshold:5,
+    forceFallback:true,fallbackTolerance:4,emptyInsertThreshold:30,scrollSensitivity:90,scrollSpeed:16,bubbleScroll:true,
+    ghostClass:'sortable-ghost',chosenClass:'sortable-chosen',dragClass:'sortable-drag',
+    rtl:true,
+    onStart(){dragSnap=JSON.stringify(state);document.body.classList.add('dragging')},
+    onEnd(){
+      lastDrag=Date.now();
+      document.body.classList.remove('dragging');
+      state.tiers.forEach(t=>{t.items=[...document.querySelector(`.zone[data-id="${CSS.escape(t.id)}"]`).children].map(c=>c.dataset.n)});
+      if(JSON.stringify(state)!==dragSnap){hist.push(dragSnap);$('#undo').disabled=false;save()}
+      setTimeout(render); // rebuild only after Sortable has finished its own cleanup
+    }};
+  sorts = [...document.querySelectorAll('.zone')].map(z=>Sortable.create(z,opts));
+  sorts.push(Sortable.create($('#tiers'),{handle:'.handle',animation:150,
+    onEnd(e){if(e.oldIndex===e.newIndex)return;setTimeout(()=>change(()=>{const [t]=state.tiers.splice(e.oldIndex,1);state.tiers.splice(e.newIndex,0,t)}))}}));
+}
+
+function filter(){
+  const q = $('#q').value.trim().toLowerCase(), p = $('#party').value;
+  for(const c of $('#pool').children){
+    const n = c.dataset.n, pt = PARTY[n];
+    c.classList.toggle('hide',!!((p&&pt!==p)||(q&&![n,pt,HE[n],ROLE[n],PH[pt]].join(' ').toLowerCase().includes(q))));
+  }
+}
+
+const tierOf = el=>state.tiers.find(t=>t.id===el.closest('.tier').dataset.id);
+$('#tiers').addEventListener('click',e=>{
+  if(e.target.closest('.duel')){duel(tierOf(e.target));return}
+  if(e.target.closest('.del')){const t=tierOf(e.target);change(()=>state.tiers.splice(state.tiers.indexOf(t),1))}
+});
+$('#tiers').addEventListener('input',e=>{
+  if(e.target.type==='color'){const lab=e.target.closest('.tier').querySelector('.lab');lab.style.background=e.target.value;lab.style.color=ink(e.target.value)}
+});
+$('#tiers').addEventListener('change',e=>{
+  if(e.target.type==='color'){const t=tierOf(e.target),v=e.target.value;change(()=>t.color=v)}
+});
+$('#tiers').addEventListener('keydown',e=>{if(e.target.isContentEditable&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
+$('#tiers').addEventListener('focusout',e=>{
+  if(!e.target.isContentEditable)return;
+  const t=tierOf(e.target),v=e.target.textContent.trim().slice(0,40)||'?';
+  if(v!==t.label)change(()=>t.label=v);else e.target.textContent=t.label;
+});
+
+// Pick-one-of-two sorting: binary insertion, so each person needs only about log2(n) questions.
+let duelPick = null;
+const pickHTML = n=>`${LG[n]||IMG[n]?`<img src="${esc(LG[n]||IMG[n])}" alt="">`:`<span class="ini" style="--pc:${P[PARTY[n]][0]}">${esc(ini(n))}</span>`}<span>${esc(HE[n])}</span><small>${esc(ROLE[n])}</small>`;
+const ask = (x,y,q,max)=>new Promise(res=>{
+  const swap = Math.random()<.5, [r,l] = swap?[y,x]:[x,y];
+  $('#pickR').innerHTML=pickHTML(r); $('#pickL').innerHTML=pickHTML(l);
+  $('#duelp').textContent=`שאלה ${q} מתוך ${max} לכל היותר · לחצו על מי שעדיף (או חצים ← →)`;
+  duelPick = side=>{duelPick=null; res(side==null?null:(side==='R')!==swap)};
+});
+async function duel(t){
+  const items=[...t.items], out=[items[0]];
+  const max=items.reduce((s,_,i)=>s+Math.ceil(Math.log2(i+1)),0);
+  let q=0;
+  $('#duelt').textContent=`מיון דרג ${t.label}: מי עדיף?`; $('#duel').showModal();
+  for(const x of items.slice(1)){
+    let lo=0, hi=out.length;
+    while(lo<hi){const mid=(lo+hi)>>1, w=await ask(x,out[mid],++q,max); if(w==null)return; if(w)hi=mid; else lo=mid+1}
+    out.splice(lo,0,x);
+  }
+  $('#duel').close();
+  if(out.join()!==t.items.join())change(()=>t.items=out);
+}
+$('#pickR').onclick=()=>duelPick&&duelPick('R');
+$('#pickL').onclick=()=>duelPick&&duelPick('L');
+$('#duelx').onclick=()=>$('#duel').close();
+$('#duel').addEventListener('close',()=>duelPick&&duelPick(null));
+$('#duel').addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('#pickR').click();if(e.key==='ArrowLeft')$('#pickL').click()});
+
+const NEXT = ['#c084fc','#f472b6','#2dd4bf','#94a3b8'];
+$('#add').onclick = ()=>change(()=>state.tiers.push({id:'t'+Date.now(),label:'חדש',color:NEXT[state.tiers.length%NEXT.length],items:[]}));
+$('#undo').onclick = ()=>{if(!hist.length)return;state=JSON.parse(hist.pop());$('#undo').disabled=!hist.length;save();render()};
+$('#clear').onclick = ()=>change(()=>state.tiers.forEach(t=>t.items=[]));
+let armed;
+$('#reset').onclick = e=>{
+  const b=e.currentTarget;
+  if(!armed){armed=setTimeout(()=>{armed=null;b.textContent='איפוס דרגים';b.className='ghost'},3000);b.textContent='לחצו שוב לאיפוס';b.className='warn';return}
+  clearTimeout(armed);armed=null;b.textContent='איפוס דרגים';b.className='ghost';change(()=>state=fresh());
+};
+$('#copy').onclick = async e=>{
+  const b=e.currentTarget,txt=state.tiers.map(t=>`${t.label}: ${t.items.map(n=>HE[n]).join(', ')||'—'}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);b.textContent='הועתק'}catch(err){b.textContent='ההעתקה נחסמה'}
+  setTimeout(()=>b.textContent='העתקה כטקסט',1500);
+};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!e.target.isContentEditable&&e.target.tagName!=='INPUT'){e.preventDefault();$('#undo').click()}});
+$('#q').oninput = filter;
+$('#party').innerHTML += Object.keys(P).map(p=>`<option value="${esc(p)}">${esc(PH[p])}</option>`).join('');
+$('#party').onchange = filter;
+// ---------- Online mode ----------
+// No accounts: everyone talks through a free public MQTT broker (secure WebSocket, so it works
+// on any phone network). Friends join with the room link ?room=CODE. Retained topics hold the room:
+//   avd26/<room>/g       the game G, written only by its host (G.host)
+//   avd26/<room>/p/<id>  each player's own doc
+//   avd26/<room>/on/<id> '1' while online; the broker clears it (last will) when they drop
+// Rounds: everyone places the current MK, the host averages (S=0 … F=5); an exact .5 average
+// goes to a vote between the two tiers. After everyone, each tier is sorted by majority votes
+// on pairs (binary insertion). Ties: host decides. If the host drops, anyone can take over.
+const TL = DEF.map(d=>d[0]);
+const SITE = 'https://idovvv12.github.io/knesset-tier-list/avengers.html';
+const BROKER = 'wss://broker.hivemq.com:8884/mqtt';
+const QS = new URLSearchParams(location.search);
+const ME_KEY = 'kn26-me'+(QS.get('pid')||''); // pid: several players in one browser, for testing
+const me = localStorage.getItem(ME_KEY) || (()=>{const id=Math.random().toString(36).slice(2,10);try{localStorage.setItem(ME_KEY,id)}catch(e){}return id})();
+let room = /^[a-z0-9]{4,8}$/.test(QS.get('room')||'')?QS.get('room'):null;
+let cl=null, isHost=false, net='off', olStarted=false, gLoaded=false, mLoaded=false;
+let G=null, PL={}, M={}, ON=new Set(), viewId=null, olArmed=false, olMsg='';
+const base = ()=>'avd26/'+room+'/';
+const nm = id=>PL[id]?.name||'שחקן';
+const inG = ()=>G?Object.entries(PL).filter(([,p])=>p.game===G.id):[];
+const tv = v=>Number.isInteger(v)&&v>=0&&v<6?v:null;
+const obj = o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
+const str = s=>typeof s==='string'?s.slice(0,40):null;
+// anyone can write to a public broker: keep only what the page can show safely
+const clean = d=>({name:String(d.name||'').slice(0,24),game:str(d.game),step:Number.isInteger(d.step)?d.step:-1,v:tv(d.v),
+  cur:d.cur&&Number.isInteger(d.cur.step)?{step:d.cur.step,v:tv(d.cur.v)}:null,picks:obj(d.picks),pv:obj(d.pv),best:str(d.best),worst:str(d.worst)});
+const arr = a=>Array.isArray(a)?a:[];
+const okG = g=>g&&typeof g==='object'&&typeof g.id==='string'&&['lobby','rate','tie','final','done'].includes(g.phase)&&Number.isInteger(g.step)
+  &&arr(g.tiers).length===6&&g.tiers.every(Array.isArray)
+  &&[...arr(g.order),...g.tiers.flat(),...arr(g.fin?.sorted),...arr(g.fin?.rest),...(g.tie?[g.tie.n]:[])].every(n=>Object.hasOwn(HE,n));
+const pub = (t,d)=>cl?.publish(base()+t,JSON.stringify(d),{qos:1,retain:true});
+function setG(g){if(!isHost)return;G=g;gLoaded=true;pub('g',G);olRender();hostTick()}
+function setMe(patch){
+  M={...M,...patch}; PL[me]=M; mLoaded=true;
+  pub('p/'+me,M); hostTick(); olRender();
+}
+
+function connect(){
+  net='connecting'; olRender();
+  cl = mqtt.connect(BROKER,{clientId:'avd26_'+me+'_'+Math.random().toString(36).slice(2,6),reconnectPeriod:2000,connectTimeout:10000,
+    will:{topic:base()+'on/'+me,payload:'',qos:1,retain:true}});
+  cl.on('connect',()=>{
+    net='on'; olMsg='';
+    cl.subscribe(base()+'#',{qos:1});
+    cl.publish(base()+'on/'+me,'1',{qos:1,retain:true});
+    olRender();
+  });
+  cl.on('reconnect',()=>{net='lost';olRender()});
+  cl.on('offline',()=>{net='lost';olRender()});
+  cl.on('message',(topic,buf)=>{
+    const [k,id]=topic.slice(base().length).split('/'), s=buf.toString();
+    let d=null; try{d=s?JSON.parse(s):null}catch(e){return}
+    if(k==='g'){
+      if(!okG(d))return;
+      if(gLoaded&&isHost&&d.host===me)return; // our own write coming back (maybe older than G)
+      G=d; gLoaded=true; isHost=d.host===me;
+    }
+    else if(k==='p'&&/^[a-z0-9]{4,12}$/.test(id||'')){
+      if(id===me){if(!mLoaded&&d){M=clean(d);PL[me]=M;mLoaded=true}}
+      else if(d)PL[id]=clean(d); else delete PL[id];
+    }
+    else if(k==='on'&&/^[a-z0-9]{4,12}$/.test(id||'')){if(s==='1')ON.add(id);else ON.delete(id)}
+    else return;
+    hostTick(); olRender();
+  });
+}
+document.addEventListener('visibilitychange',()=>{ // phones drop the connection in the background
+  if(document.visibilityState==='visible'&&cl&&!cl.connected)cl.reconnect();
+});
+
+// ---- host logic ----
+function hostTick(){
+  if(!isHost||!G||G.decide||!['rate','tie','final'].includes(G.phase))return;
+  const ps=inG(); if(ps.length&&ps.every(([,p])=>p.step===G.step))resolve(ps);
+}
+function resolve(ps){
+  const g=structuredClone(G), vs=ps.map(([,p])=>p.v);
+  if(g.phase==='rate'){
+    const n=g.order[g.idx], avg=vs.reduce((a,b)=>a+b,0)/vs.length, f=Math.floor(avg);
+    if(Math.abs(avg-f-.5)<1e-9){g.phase='tie';g.tie={n,a:f,b:f+1,avg};g.step++;return setG(g)}
+    return setG(place(g,n,Math.round(avg),`ממוצע ${+avg.toFixed(2)}`));
+  }
+  if(g.phase==='tie'){
+    const ca=vs.filter(v=>v===g.tie.a).length, cb=vs.filter(v=>v===g.tie.b).length;
+    if(ca===cb){g.decide=true;return setG(g)}
+    return setG(place(g,g.tie.n,ca>cb?g.tie.a:g.tie.b,`הצבעה ${Math.max(ca,cb)} מול ${Math.min(ca,cb)}`));
+  }
+  const cx=vs.filter(v=>v===1).length, cy=vs.length-cx;
+  if(cx===cy){g.decide=true;return setG(g)}
+  return setG(pairResult(g,cx>cy));
+}
+function place(g,n,t,why){
+  g.tiers[t].push(n); g.idx++; g.tie=null; g.decide=false; g.step++;
+  g.last=`${HE[n]} נכנס/ה לדרג ${TL[t]} (${why})`;
+  if(g.idx<g.order.length){g.phase='rate';return g}
+  return nextFinal(g,0);
+}
+function nextFinal(g,t){
+  while(t<g.tiers.length&&g.tiers[t].length<2)t++;
+  if(t>=g.tiers.length){g.phase='done';g.fin=null;return g}
+  const items=g.tiers[t];
+  g.phase='final'; g.fin={t,sorted:[items[0]],rest:items.slice(1),lo:0,hi:1};
+  return g;
+}
+function pairResult(g,xWins){
+  const F=g.fin, mid=(F.lo+F.hi)>>1;
+  if(xWins)F.hi=mid; else F.lo=mid+1;
+  g.decide=false; g.step++;
+  if(F.lo<F.hi)return g;
+  F.sorted.splice(F.lo,0,F.rest.shift());
+  if(F.rest.length){F.lo=0;F.hi=F.sorted.length;return g}
+  g.tiers[F.t]=F.sorted;
+  return nextFinal(g,F.t+1);
+}
+const finPair = g=>{const F=g.fin;return [F.rest[0],F.sorted[(F.lo+F.hi)>>1]]};
+// A player's own list: their tier for each MK; inside a tier, their own pair votes first,
+// then the shared order.
+function personal(p){
+  const rank=new Map(G.tiers.flat().map((n,i)=>[n,i])), pv=p?.pv||{}, picks=p?.picks||{};
+  const cmp=(a,b)=>pv[a+'|'+b]!=null?(pv[a+'|'+b]?-1:1):pv[b+'|'+a]!=null?(pv[b+'|'+a]?1:-1):(rank.get(a)??1e9)-(rank.get(b)??1e9);
+  return TL.map((_,i)=>G.order.filter(n=>picks[n]===i).sort(cmp));
+}
+const fresh_me = name=>({name,game:G.id,picks:{},pv:{},step:-1,v:null,cur:null,best:null,worst:null});
+function myName(){
+  const n=$('#olname').value.trim().slice(0,24);
+  if(!n){olMsg='כתבו קודם את השם שלכם.';olRender();$('#olname').focus();return ''}
+  try{localStorage.setItem('kn26-name',n)}catch(e){}
+  return n;
+}
+function newGame(){
+  const n=myName(); if(!n)return;
+  setG({id:Date.now().toString(36),host:me,phase:'lobby',step:0,order:[],idx:0,tiers:TL.map(()=>[]),tie:null,fin:null,decide:false,last:''});
+  setMe(fresh_me(n));
+}
+
+// ---- actions ----
+$('#olname').value = localStorage.getItem('kn26-name')||'';
+$('#olcopy').onclick = async ()=>{
+  const url=$('#ollink').value;
+  try{if(navigator.share)await navigator.share({title:'דירוג הקאסט של Avengers: Doomsday: משחק אונליין',url});else{await navigator.clipboard.writeText(url);$('#olcopy').textContent='הועתק ✓';setTimeout(()=>$('#olcopy').textContent='שיתוף הקישור',1500)}}
+  catch(e){$('#ollink').select()}
+};
+$('#olbody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]'); if(!b)return;
+  const a=b.dataset.a, v=+b.dataset.v, step=G?.step;
+  if(a!=='new')olArmed=false;
+  if(a==='room'){if(!myName())return;olMsg='';PL={};G=null;room=Math.random().toString(36).slice(2,8);isHost=gLoaded=mLoaded=true;history.replaceState(null,'','?room='+room+(QS.get('pid')?'&pid='+QS.get('pid'):''));connect();newGame()}
+  else if(a==='take'&&G&&!isHost&&!ON.has(G.host)){isHost=true;setG({...structuredClone(G),host:me})}
+  else if(a==='new'&&isHost){
+    if(G&&!['lobby','done'].includes(G.phase)&&!olArmed){olArmed=true;return olRender()}
+    olArmed=false; newGame();
+  }
+  else if(a==='join'){const n=myName();if(n){olMsg='';setMe(fresh_me(n))}}
+  else if(a==='leave')setMe({game:null});
+  else if(a==='start'&&isHost){const g=structuredClone(G);g.order=ALL.map(x=>x.n).sort(()=>Math.random()-.5);g.phase='rate';g.step++;setG(g)}
+  else if(a==='view'){viewId=b.dataset.id;olRender()}
+  else if(a==='tier')setMe({cur:{step,v}});
+  else if(a==='submit'&&M.cur?.step===step)setMe({step,v:M.cur.v,picks:{...M.picks,[G.order[G.idx]]:M.cur.v}});
+  else if(a==='vote'&&G.phase==='final'){const [x,y]=finPair(G);setMe({step,v,pv:{...M.pv,[x+'|'+y]:v}})}
+  else if(a==='vote')setMe({step,v});
+  else if(a==='decide'&&isHost){const g=structuredClone(G);setG(g.phase==='tie'?place(g,g.tie.n,v,'הכרעת המארח'):pairResult(g,v===1))}
+  else if(a==='force'&&isHost){const ps=inG().filter(([,p])=>p.step===G.step);if(ps.length)resolve(ps)}
+  else if(a==='best'||a==='worst')setMe({[a]:M[a]===b.dataset.id?null:b.dataset.id});
+  olRender();
+});
+
+// ---- view ----
+const chip = t=>t==null?'':`<span class="chip" style="background:${DEF[t][1]};color:${ink(DEF[t][1])}">${TL[t]}</span>`;
+const olTiers = arr=>`<div class="olt">${arr.map((items,i)=>`<div class="oltr"><div class="lab" style="background:${DEF[i][1]};color:${ink(DEF[i][1])}">${TL[i]}</div><div class="olz">${items.map(card).join('')}</div></div>`).join('')}</div>`;
+const bigCard = n=>`<div class="olcur">${pickHTML(n).replace('<span>','<span class="nm">')}</div>`;
+function olRender(){
+  if(!document.body.classList.contains('ol'))return;
+  const joined=!!(G&&M.game===G.id);
+  $('#olshare').hidden=!room; $('#ollink').value=room?SITE+'?room='+room:'';
+  $('#olnamebox').hidden=!!(window.claude||joined||(room&&!G));
+  if(window.claude){$('#olbody').innerHTML=`<p class="olmsg">המשחק האונליין נמצא באתר נפרד, כדי שגם חברים בלי Claude יוכלו לשחק: <a href="${SITE}" target="_blank" rel="noopener">${SITE}</a></p>`;return}
+  let h=olMsg?`<p class="olmsg">${esc(olMsg)}</p>`:'';
+  if(room&&net!=='on')h+=`<p class="olmsg">${net==='lost'?'החיבור נפל, מתחבר מחדש…':'מתחבר לחדר…'}</p>`;
+  if(!room){$('#olbody').innerHTML=h+`<h3>משחק אונליין עם חברים</h3><p>פותחים חדר, שולחים לחברים את הקישור, וכל אחד משחק מהטלפון או מהמחשב. לא צריך חשבון. אם המארח/ת יוצא/ת באמצע, כל שחקן יכול לקחת את התפקיד.</p><button class="olb" data-a="room">פתיחת חדר חדש</button>`;return}
+  if(!G){$('#olbody').innerHTML=h+(net==='on'?'<p class="olmsg">טוען את החדר… אם זה לוקח הרבה זמן, בדקו שהקישור נכון.</p>':'');return}
+  const ps=inG(), sub=([,p])=>p.step===G.step, live=['rate','tie','final'].includes(G.phase);
+  const phaseTxt={lobby:'מחכים לשחקנים',rate:`שחקן ${G.idx+1} מתוך ${G.order.length}`,tie:'הצבעת שובר שוויון',final:`מיון דרג ${G.fin?TL[G.fin.t]:''}`,done:'המשחק נגמר!'}[G.phase];
+  h+=`<div class="olhead"><b>${esc(phaseTxt)}</b>
+    ${joined?'<button class="olb2" data-a="leave">יציאה מהמשחק</button>':'<button class="olb" data-a="join">הצטרפות למשחק</button>'}
+    ${isHost&&G.phase!=='lobby'?`<button class="${olArmed?'warn':'olb2'}" data-a="new">${olArmed?'בטוח? המשחק הנוכחי יימחק':'משחק חדש'}</button>`:''}</div>`;
+  if(!isHost&&net==='on'&&!ON.has(G.host))h+=`<p class="olmsg">המארח/ת לא מחובר/ת כרגע. <button class="olb2" data-a="take">לקחת את תפקיד המארח</button></p>`;
+  if(G.last)h+=`<p class="ollast">${esc(G.last)}</p>`;
+  // what everyone picked so far (tentative picks too, while rating)
+  const shown=p=>G.phase==='rate'?(p.step===G.step?p.v:p.cur?.step===G.step?p.cur.v:null):(p.step===G.step?p.v:null);
+  const who=v=>ps.filter(([,p])=>shown(p)===v).map(([id])=>esc(nm(id))).join(', ');
+  h+=`<div class="olps">${ps.map(([id,p])=>{const s=shown(p);
+    const mark=G.phase==='rate'||G.phase==='tie'?chip(s):'';
+    return `<button class="olp${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">${esc(nm(id))}${id===me?' (את/ה)':''}${ON.has(id)?'':' 💤'}${mark}${live&&sub([id,p])?' ✓':''}</button>`}).join('')||'<span>עוד אין שחקנים</span>'}</div>`;
+  if(G.phase==='lobby')h+=isHost?`<p>שלחו לחברים את הקישור למעלה. כשכולם בפנים:</p><button class="olb" data-a="start" ${ps.length?'':'disabled'}>התחלת המשחק (${ps.length} שחקנים)</button>`:'<p>מחכים שהמארח/ת יתחיל/ה…</p>';
+  const opt=(i,a,on,dis)=>`<div class="olopt"><button class="oltb${on?' on':''}" style="background:${DEF[i][1]};color:${ink(DEF[i][1])}" data-a="${a}" data-v="${i}" ${dis?'disabled':''} aria-label="דרג ${TL[i]}">${TL[i]}</button><small class="olwho">${who(i)}</small></div>`;
+  if(G.phase==='rate'){
+    const n=G.order[G.idx], my=M.step===G.step, cur=my?M.v:M.cur?.step===G.step?M.cur.v:null;
+    h+=bigCard(n)+`<div class="oltbs">${TL.map((_,i)=>opt(i,'tier',cur===i,!joined||my)).join('')}
+      ${joined?`<button class="olb" data-a="submit" ${cur==null||my?'disabled':''}>${my?'הוגש ✓':'הגשה'}</button>`:''}</div>`;
+  }
+  if(G.phase==='tie'){
+    const {n,a,b,avg}=G.tie;
+    h+=`<p>הממוצע של ${esc(HE[n])} יצא ${+avg.toFixed(2)}, בדיוק בין ${TL[a]} ל-${TL[b]}. לאן לשים? הרוב קובע.</p>`+bigCard(n);
+    h+=`<div class="oltbs">${[a,b].map(i=>opt(i,G.decide?(isHost?'decide':''):'vote',M.step===G.step&&M.v===i,G.decide?!isHost:!joined)).join('')}</div>`;
+    if(G.decide)h+=`<p><b>תיקו בהצבעה, ${isHost?'את/ה מכריע/ה: לחצו על הדרג':'המארח/ת מכריע/ה'}.</b></p>`;
+  }
+  if(G.phase==='final'){
+    const [x,y]=finPair(G), F=G.fin, act=G.decide?(isHost?'decide':''):(joined?'vote':''), voted=M.step===G.step?M.v:null;
+    h+=`<p>מי עדיף? הרוב קובע. (בדרג ${TL[F.t]} נשארו ${F.rest.length} למקם)</p><div class="picks">
+      <button class="pick${voted===1?' on':''}" data-a="${act}" data-v="1" ${act?'':'disabled'}>${pickHTML(x)}<small class="olwho">${who(1)}</small></button>
+      <button class="pick${voted===0?' on':''}" data-a="${act}" data-v="0" ${act?'':'disabled'}>${pickHTML(y)}<small class="olwho">${who(0)}</small></button></div>`;
+    if(G.decide)h+=`<p><b>תיקו בהצבעה, ${isHost?'את/ה מכריע/ה: לחצו על מי שעדיף':'המארח/ת מכריע/ה'}.</b></p>`;
+  }
+  if(isHost&&live&&!G.decide&&ps.some(sub)&&!ps.every(sub))
+    h+=`<p><button class="olb2" data-a="force">להמשיך בלי מי שעוד לא הגיש</button></p>`;
+  if(G.phase==='done'&&ps.length>1){
+    const tally=id=>ps.reduce((t,[,p])=>(t.b+=p.best===id,t.w+=p.worst===id,t),{b:0,w:0});
+    const top=k=>{const m=Math.max(...ps.map(([id])=>tally(id)[k]));return m?ps.filter(([id])=>tally(id)[k]===m).map(([id])=>esc(nm(id))).join(', ')+` (${m})`:'עוד אין קולות'};
+    h+=`<h3>מה הרשימה הכי טובה?</h3><p>פתחו את הרשימה של כל אחד, ובחרו את הכי טובה ואת הכי פחות טובה (לא את שלכם).</p>
+      <p>👍 הכי טובה: <b>${top('b')}</b><br>👎 הכי פחות טובה: <b>${top('w')}</b></p>
+      ${ps.map(([id])=>{const t=tally(id),mine=id===me;return `<div class="olrr"><b>${esc(nm(id))}${mine?' (את/ה)':''}</b>
+        <button class="olb2${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הרשימה</button>
+        ${joined&&!mine?`<button class="olb2${M.best===id?' on':''}" data-a="best" data-id="${esc(id)}">👍 הכי טובה</button><button class="olb2${M.worst===id?' on':''}" data-a="worst" data-id="${esc(id)}">👎 הכי פחות טובה</button>`:''}
+        <span>👍 ${t.b} · 👎 ${t.w}</span></div>`}).join('')}`;
+  }
+  // shared table + the selected player's own list
+  const w=PL[viewId]?.game===G.id?viewId:joined?me:null;
+  h+=`<div class="olgrid"><div><h3>${G.phase==='done'?'הרשימה המשותפת הסופית':'הטבלה המשותפת'}</h3>${olTiers(G.tiers)}</div>
+    ${G.phase==='lobby'||!w?'':`<div><h3>${G.phase==='done'?'הרשימה האמיתית של':'הטבלה של'} ${esc(nm(w))}${w===me?' (את/ה)':''}</h3>${olTiers(personal(PL[w]))}</div>`}</div>`;
+  $('#olbody').innerHTML=h;
+}
+
+$('#onl').onclick = ()=>{
+  const on = document.body.classList.toggle('ol');
+  $('#onl').textContent = on?'← חזרה לטבלה שלי':'🌐 משחק אונליין';
+  if(on&&!olStarted){olStarted=true;olInit()}
+  olRender();
+};
+function olInit(){
+  if(window.claude||!room)return;
+  if(typeof mqtt==='undefined'){olMsg='לא הצלחנו לטעון את רכיב החיבור. בדקו את האינטרנט ורעננו את הדף.';return}
+  connect(); // the room, and who hosts it, comes back from the broker
+}
+if(room)$('#onl').click(); // a friend opened the room link
+
+// numbers 1–N across the tiers, on or off
+const nums = on=>{document.body.classList.toggle('nonum',!on);$('#nums').setAttribute('aria-pressed',on);try{localStorage.setItem('kn26-nums',on?'1':'0')}catch(e){}};
+nums(localStorage.getItem('kn26-nums')!=='0');
+$('#nums').onclick = ()=>nums(document.body.classList.contains('nonum'));
+
+let lbAt = 0;
+const lbShow = i=>{
+  lbAt=(i+ALL.length)%ALL.length; const n=ALL[lbAt].n, c=CR.find(x=>x[0]===n);
+  $('#lbpic').innerHTML = LG[n]||IMG[n]?`<img src="${esc(LG[n]||IMG[n])}" alt="${esc(HE[n])}">`:`<span class="ini" style="--pc:${P[PARTY[n]][0]}">${esc(ini(n))}</span>`;
+  $('#lbn').textContent=HE[n]; $('#lbp').textContent=ROLE[n]+' · '+PH[PARTY[n]];
+  $('#lbc').textContent=c?`צילום: ${c[1]}${c[2]?' · '+c[2]:''}`:'אין תמונה חופשית בוויקיפדיה';
+  $('#lbi').textContent=`${lbAt+1} / ${ALL.length}`;
+};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.card img,.card .ini'); if(!t||Date.now()-lastDrag<400)return;
+  lbShow(ALL.findIndex(x=>x.n===t.closest('.card').dataset.n)); $('#lb').showModal();
+});
+$('#lbprev').onclick=()=>lbShow(lbAt-1); $('#lbnext').onclick=()=>lbShow(lbAt+1); $('#lbx').onclick=()=>$('#lb').close();
+$('#lb').addEventListener('click',e=>{if(e.target===e.currentTarget)$('#lb').close()});
+$('#lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbShow(lbAt+1);if(e.key==='ArrowRight')lbShow(lbAt-1)});
+$('#credits').innerHTML = CR.map(([n,a,l])=>`<li>${esc(HE[n])}: ${esc(a)}${l?' · '+esc(l):''}</li>`).join('');
+render();
+}
+</script>
+</body>
+</html>
