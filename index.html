@@ -160,7 +160,7 @@ h2 small{font-size:15px;font-weight:400;opacity:.7}
   <button id="duelx">ביטול (בלי שינוי)</button>
 </dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js"></script>
 <script>
 {
 const P = {
@@ -333,85 +333,74 @@ $('#q').oninput = filter;
 $('#party').innerHTML += Object.keys(P).map(p=>`<option value="${esc(p)}">${esc(PH[p])}</option>`).join('');
 $('#party').onchange = filter;
 // ---------- Online mode ----------
-// No accounts: the host's browser keeps the game and relays it to everyone through PeerJS
-// (WebRTC with PeerJS's free broker and TURN servers). Friends join with the room link ?room=CODE.
-// Shared state: G (the game, written only by the host) and PL[id] (each player's own doc,
-// sent to the host, checked there, and relayed to everyone).
+// No accounts: everyone talks through a free public MQTT broker (secure WebSocket, so it works
+// on any phone network). Friends join with the room link ?room=CODE. Retained topics hold the room:
+//   kn26/<room>/g       the game G, written only by its host (G.host)
+//   kn26/<room>/p/<id>  each player's own doc
+//   kn26/<room>/on/<id> '1' while online; the broker clears it (last will) when they drop
 // Rounds: everyone places the current MK, the host averages (S=0 … F=5); an exact .5 average
 // goes to a vote between the two tiers. After all 120, each tier is sorted by majority votes
-// on pairs (binary insertion). Ties: host decides.
+// on pairs (binary insertion). Ties: host decides. If the host drops, anyone can take over.
 const TL = DEF.map(d=>d[0]);
 const SITE = 'https://idovvv12.github.io/knesset-tier-list/';
+const BROKER = 'wss://broker.hivemq.com:8884/mqtt';
 const QS = new URLSearchParams(location.search);
 const ME_KEY = 'kn26-me'+(QS.get('pid')||''); // pid: several players in one browser, for testing
 const me = localStorage.getItem(ME_KEY) || (()=>{const id=Math.random().toString(36).slice(2,10);try{localStorage.setItem(ME_KEY,id)}catch(e){}return id})();
 let room = /^[a-z0-9]{4,8}$/.test(QS.get('room')||'')?QS.get('room'):null;
-let peer=null, hostConn=null, isHost=false, net='off', retryT=0, olStarted=false;
-const conns = new Map();
+let cl=null, isHost=false, net='off', olStarted=false, gLoaded=false, mLoaded=false;
 let G=null, PL={}, M={}, ON=new Set(), viewId=null, olArmed=false, olMsg='';
+const base = ()=>'kn26/'+room+'/';
 const nm = id=>PL[id]?.name||'שחקן';
 const inG = ()=>G?Object.entries(PL).filter(([,p])=>p.game===G.id):[];
 const tv = v=>Number.isInteger(v)&&v>=0&&v<6?v:null;
 const obj = o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const str = s=>typeof s==='string'?s.slice(0,40):null;
-// a friend's doc, as the host accepts it (everything else in it is dropped)
+// anyone can write to a public broker: keep only what the page can show safely
 const clean = d=>({name:String(d.name||'').slice(0,24),game:str(d.game),step:Number.isInteger(d.step)?d.step:-1,v:tv(d.v),
   cur:d.cur&&Number.isInteger(d.cur.step)?{step:d.cur.step,v:tv(d.cur.v)}:null,picks:obj(d.picks),pv:obj(d.pv),best:str(d.best),worst:str(d.worst)});
-const send = (c,m)=>{try{if(c&&c.open)c.send(m)}catch(e){}};
-const bcast = m=>conns.forEach(c=>send(c,m));
-const retry = (f,ms)=>{clearTimeout(retryT);retryT=setTimeout(f,ms)};
-const persist = ()=>{if(isHost)try{localStorage.setItem('kn26-host-'+room,JSON.stringify({host:me,G,PL}))}catch(e){}};
-const bOn = ()=>{ON=new Set([me,...conns.keys()]);bcast({t:'on',ids:[...ON]});olRender()};
-function setG(g){if(!isHost)return;G=g;bcast({t:'g',G});persist();olRender();hostTick()}
+const arr = a=>Array.isArray(a)?a:[];
+const okG = g=>g&&typeof g==='object'&&typeof g.id==='string'&&['lobby','rate','tie','final','done'].includes(g.phase)&&Number.isInteger(g.step)
+  &&arr(g.tiers).length===6&&g.tiers.every(Array.isArray)
+  &&[...arr(g.order),...g.tiers.flat(),...arr(g.fin?.sorted),...arr(g.fin?.rest),...(g.tie?[g.tie.n]:[])].every(n=>Object.hasOwn(HE,n));
+const pub = (t,d)=>cl?.publish(base()+t,JSON.stringify(d),{qos:1,retain:true});
+function setG(g){if(!isHost)return;G=g;gLoaded=true;pub('g',G);olRender();hostTick()}
 function setMe(patch){
-  M={...M,...patch}; PL[me]=M;
-  if(isHost){bcast({t:'p',id:me,d:M});persist();hostTick()} else send(hostConn,{t:'me',d:M});
-  olRender();
+  M={...M,...patch}; PL[me]=M; mLoaded=true;
+  pub('p/'+me,M); hostTick(); olRender();
 }
 
-function hostRoom(r,resume){
-  room=r; isHost=true;
-  if(resume){try{({G,PL}=JSON.parse(localStorage.getItem('kn26-host-'+r)))}catch(e){} PL=PL||{}; M=PL[me]||{}}
-  history.replaceState(null,'','?room='+r);
-  connect();
-}
 function connect(){
   net='connecting'; olRender();
-  peer = new Peer(isHost?'kn26-'+room:undefined,{debug:0});
-  peer.on('open',()=>{if(isHost){net='on';olMsg='';bOn()}else joinHost()});
-  peer.on('connection',c=>{
-    const id=c.metadata?.id;
-    if(!isHost||!/^[a-z0-9]{4,12}$/.test(id||''))return c.close();
-    c.on('open',()=>{const old=conns.get(id);conns.set(id,c);if(old&&old!==c)old.close();send(c,{t:'all',G,PL});bOn()});
-    c.on('data',m=>{if(m?.t==='me'&&m.d&&typeof m.d==='object'){PL[id]=clean(m.d);bcast({t:'p',id,d:PL[id]});persist();olRender();hostTick()}});
-    c.on('close',()=>{if(conns.get(id)===c){conns.delete(id);bOn()}});
-  });
-  peer.on('disconnected',()=>{if(!peer.destroyed)retry(()=>peer.reconnect(),1500)});
-  peer.on('error',e=>{
-    if(e.type==='unavailable-id'){olMsg='מחזיר את החדר לאוויר…';peer.destroy();retry(connect,3000)} // the old tab still holds the room for a moment
-    else if(e.type==='peer-unavailable'){net='lost';olMsg='המארח/ת לא מחובר/ת כרגע. מנסה שוב…';retry(joinHost,3000)}
-    else if(e.type==='browser-incompatible'){olMsg='הדפדפן הזה לא תומך במשחק אונליין. נסו Chrome או Safari מעודכנים.'}
-    else {net='lost';olMsg='בעיה בחיבור, מנסה שוב…';if(peer.disconnected&&!peer.destroyed)retry(()=>peer.reconnect(),3000)}
+  cl = mqtt.connect(BROKER,{clientId:'kn26_'+me+'_'+Math.random().toString(36).slice(2,6),reconnectPeriod:2000,connectTimeout:10000,
+    will:{topic:base()+'on/'+me,payload:'',qos:1,retain:true}});
+  cl.on('connect',()=>{
+    net='on'; olMsg='';
+    cl.subscribe(base()+'#',{qos:1});
+    cl.publish(base()+'on/'+me,'1',{qos:1,retain:true});
     olRender();
   });
-}
-function joinHost(){
-  if(isHost||hostConn?.open||!peer||peer.destroyed)return;
-  if(peer.disconnected){peer.reconnect();return}
-  const c=hostConn=peer.connect('kn26-'+room,{metadata:{id:me},reliable:true});
-  c.on('open',()=>{net='on';olMsg='';if(M.name)send(c,{t:'me',d:M});olRender()});
-  c.on('data',m=>{
-    if(m.t==='all'){G=m.G;PL=m.PL||{};if(M.name)PL[me]=M;else M=PL[me]||{}}
-    else if(m.t==='g')G=m.G;
-    else if(m.t==='p'&&m.id!==me)PL[m.id]=m.d;
-    else if(m.t==='on')ON=new Set(m.ids);
-    olRender();
+  cl.on('reconnect',()=>{net='lost';olRender()});
+  cl.on('offline',()=>{net='lost';olRender()});
+  cl.on('message',(topic,buf)=>{
+    const [k,id]=topic.slice(base().length).split('/'), s=buf.toString();
+    let d=null; try{d=s?JSON.parse(s):null}catch(e){return}
+    if(k==='g'){
+      if(!okG(d))return;
+      if(gLoaded&&isHost&&d.host===me)return; // our own write coming back (maybe older than G)
+      G=d; gLoaded=true; isHost=d.host===me;
+    }
+    else if(k==='p'&&/^[a-z0-9]{4,12}$/.test(id||'')){
+      if(id===me){if(!mLoaded&&d){M=clean(d);PL[me]=M;mLoaded=true}}
+      else if(d)PL[id]=clean(d); else delete PL[id];
+    }
+    else if(k==='on'&&/^[a-z0-9]{4,12}$/.test(id||'')){if(s==='1')ON.add(id);else ON.delete(id)}
+    else return;
+    hostTick(); olRender();
   });
-  c.on('close',()=>{if(hostConn===c){net='lost';olRender();retry(joinHost,2000)}});
 }
 document.addEventListener('visibilitychange',()=>{ // phones drop the connection in the background
-  if(document.visibilityState!=='visible'||!peer||peer.destroyed)return;
-  if(peer.disconnected)peer.reconnect(); else if(!isHost&&!hostConn?.open)joinHost();
+  if(document.visibilityState==='visible'&&cl&&!cl.connected)cl.reconnect();
 });
 
 // ---- host logic ----
@@ -475,7 +464,7 @@ function myName(){
 }
 function newGame(){
   const n=myName(); if(!n)return;
-  setG({id:Date.now().toString(36),phase:'lobby',step:0,order:[],idx:0,tiers:TL.map(()=>[]),tie:null,fin:null,decide:false,last:''});
+  setG({id:Date.now().toString(36),host:me,phase:'lobby',step:0,order:[],idx:0,tiers:TL.map(()=>[]),tie:null,fin:null,decide:false,last:''});
   setMe(fresh_me(n));
 }
 
@@ -490,7 +479,8 @@ $('#olbody').addEventListener('click',e=>{
   const b=e.target.closest('[data-a]'); if(!b)return;
   const a=b.dataset.a, v=+b.dataset.v, step=G?.step;
   if(a!=='new')olArmed=false;
-  if(a==='room'){if(!myName())return;olMsg='';PL={};G=null;hostRoom(Math.random().toString(36).slice(2,8),false);newGame()}
+  if(a==='room'){if(!myName())return;olMsg='';PL={};G=null;room=Math.random().toString(36).slice(2,8);isHost=gLoaded=mLoaded=true;history.replaceState(null,'','?room='+room+(QS.get('pid')?'&pid='+QS.get('pid'):''));connect();newGame()}
+  else if(a==='take'&&G&&!isHost&&!ON.has(G.host)){isHost=true;setG({...structuredClone(G),host:me})}
   else if(a==='new'&&isHost){
     if(G&&!['lobby','done'].includes(G.phase)&&!olArmed){olArmed=true;return olRender()}
     olArmed=false; newGame();
@@ -521,13 +511,14 @@ function olRender(){
   if(window.claude){$('#olbody').innerHTML=`<p class="olmsg">המשחק האונליין נמצא באתר נפרד, כדי שגם חברים בלי Claude יוכלו לשחק: <a href="${SITE}" target="_blank" rel="noopener">${SITE}</a></p>`;return}
   let h=olMsg?`<p class="olmsg">${esc(olMsg)}</p>`:'';
   if(room&&net!=='on')h+=`<p class="olmsg">${net==='lost'?'החיבור נפל, מתחבר מחדש…':'מתחבר לחדר…'}</p>`;
-  if(!room){$('#olbody').innerHTML=h+`<h3>משחק אונליין עם חברים</h3><p>פותחים חדר, שולחים לחברים את הקישור, וכל אחד משחק מהטלפון או מהמחשב. לא צריך חשבון. הדף של מי שפותח את החדר צריך להישאר פתוח עד סוף המשחק.</p><button class="olb" data-a="room">פתיחת חדר חדש</button>`;return}
-  if(!G){$('#olbody').innerHTML=h;return}
+  if(!room){$('#olbody').innerHTML=h+`<h3>משחק אונליין עם חברים</h3><p>פותחים חדר, שולחים לחברים את הקישור, וכל אחד משחק מהטלפון או מהמחשב. לא צריך חשבון. אם המארח/ת יוצא/ת באמצע, כל שחקן יכול לקחת את התפקיד.</p><button class="olb" data-a="room">פתיחת חדר חדש</button>`;return}
+  if(!G){$('#olbody').innerHTML=h+(net==='on'?'<p class="olmsg">טוען את החדר… אם זה לוקח הרבה זמן, בדקו שהקישור נכון.</p>':'');return}
   const ps=inG(), sub=([,p])=>p.step===G.step, live=['rate','tie','final'].includes(G.phase);
   const phaseTxt={lobby:'מחכים לשחקנים',rate:`חבר כנסת ${G.idx+1} מתוך ${G.order.length}`,tie:'הצבעת שובר שוויון',final:`מיון דרג ${G.fin?TL[G.fin.t]:''}`,done:'המשחק נגמר!'}[G.phase];
   h+=`<div class="olhead"><b>${esc(phaseTxt)}</b>
     ${joined?'<button class="olb2" data-a="leave">יציאה מהמשחק</button>':'<button class="olb" data-a="join">הצטרפות למשחק</button>'}
     ${isHost&&G.phase!=='lobby'?`<button class="${olArmed?'warn':'olb2'}" data-a="new">${olArmed?'בטוח? המשחק הנוכחי יימחק':'משחק חדש'}</button>`:''}</div>`;
+  if(!isHost&&net==='on'&&!ON.has(G.host))h+=`<p class="olmsg">המארח/ת לא מחובר/ת כרגע. <button class="olb2" data-a="take">לקחת את תפקיד המארח</button></p>`;
   if(G.last)h+=`<p class="ollast">${esc(G.last)}</p>`;
   // what everyone picked so far (tentative picks too, while rating)
   const shown=p=>G.phase==='rate'?(p.step===G.step?p.v:p.cur?.step===G.step?p.cur.v:null):(p.step===G.step?p.v:null);
@@ -582,9 +573,8 @@ $('#onl').onclick = ()=>{
 };
 function olInit(){
   if(window.claude||!room)return;
-  if(typeof Peer==='undefined'){olMsg='לא הצלחנו לטעון את רכיב החיבור. בדקו את האינטרנט ורעננו את הדף.';return}
-  let saved=null; try{saved=JSON.parse(localStorage.getItem('kn26-host-'+room))}catch(e){}
-  if(saved?.host===me)hostRoom(room,true); else connect(); // the host reopened the room: resume it
+  if(typeof mqtt==='undefined'){olMsg='לא הצלחנו לטעון את רכיב החיבור. בדקו את האינטרנט ורעננו את הדף.';return}
+  connect(); // the room, and who hosts it, comes back from the broker
 }
 if(room)$('#onl').click(); // a friend opened the room link
 
