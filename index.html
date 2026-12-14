@@ -115,6 +115,45 @@ h2 small{font-size:15px;font-weight:400;opacity:.7}
 .note{font-size:13px;opacity:.7;margin:10px 0 0}
 @media(min-width:601px){.ctl{flex-direction:row}}
 @media(max-width:600px){.tier{grid-template-columns:72px minmax(0,1fr) auto}.lab{font-size:17px}.card{font-size:14px}.ctl{gap:0}.ctl button{min-height:30px}.ctl input{height:26px}}
+
+/* result of a vote between two */
+#fx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000d;backdrop-filter:blur(3px);animation:fxin .25s;cursor:pointer}
+#fx[hidden],#rv[hidden]{display:none}
+.fxbox{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;width:min(560px,92vw);color:#fff;text-align:center}
+.fxh{grid-column:1/-1;margin:0;font-size:20px;font-weight:800;opacity:.85}
+.fxc{background:#1e293b;border:3px solid #475569;border-radius:14px;padding:8px;animation:fxup .4s both}
+.fxc img,.fxc .ini{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 20%;border-radius:9px;font-size:48px}
+.fxc>span{display:block;font-weight:800;font-size:17px;margin-top:4px}.fxc>small{display:block;font-size:12px;opacity:.7}
+.fxtier{aspect-ratio:3/4;display:grid;place-items:center;border-radius:9px;font-size:72px;font-weight:800}
+.fxn{font-size:36px;font-weight:800;line-height:1.1;margin-top:4px}
+.fxc .fxv{display:block;font-size:13px;opacity:.9;min-height:16px}
+.fxvs{font-size:22px;font-weight:800;color:#facc15}
+.fxc.win{animation:fxup .4s both,fxwin .6s 1s both}
+.fxc.lose{animation:fxup .4s both,fxlose .6s 1s both}
+.fxt{grid-column:1/-1;margin:0;font-size:clamp(20px,5vw,30px);font-weight:800;color:#facc15;animation:fxup .5s 1.2s both}
+@keyframes fxin{from{opacity:0}}
+@keyframes fxup{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes fxwin{to{transform:scale(1.07);border-color:#facc15;box-shadow:0 0 40px #facc15aa}}
+@keyframes fxlose{to{opacity:.35;filter:grayscale(1);transform:scale(.92)}}
+/* the big announcement */
+#rv{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 40%,#1e1b4b,#000 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto;transition:background 1s}
+#rv.won{background:radial-gradient(circle at 50% 38%,#854d0e,#1c1917 55%,#000 80%)}
+#rvst{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+#rvskip{position:fixed;top:12px;left:12px;z-index:2;background:#ffffff22;color:#fff;border:1px solid #ffffff44}
+.rvl{font-size:clamp(28px,7vw,60px);font-weight:800;animation:rvin 1s both}
+.rvs{font-size:clamp(16px,3.6vw,24px);opacity:.85;animation:rvin 1s .3s both}
+.rvrow{display:flex;align-items:center;gap:12px;width:min(520px,88vw);font-size:clamp(16px,3.6vw,22px);font-weight:700;animation:rvin .6s both}
+.rvrow em{font-style:normal;opacity:.6;min-width:2.2em}.rvrow b{min-width:5em;text-align:start}
+.rvbar{flex:1;height:14px;background:#ffffff22;border-radius:7px;overflow:hidden}
+.rvbar i{display:block;height:100%;width:0;background:#60a5fa;border-radius:7px;transition:width 1.2s ease-out}
+.rvdrum{font-size:clamp(28px,7vw,60px);font-weight:800;animation:rvpulse .45s infinite alternate}
+.rvwin{font-size:clamp(44px,12vw,110px);font-weight:800;line-height:1.1;color:#facc15;text-shadow:0 0 34px #facc15aa;animation:rvboom 1.2s both}
+.rvbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;animation:rvin .8s 1s both}
+.rvconf{position:fixed;inset:0;pointer-events:none;z-index:0}
+@keyframes rvin{from{opacity:0;transform:translateY(20px)}}
+@keyframes rvboom{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes rvpulse{to{transform:scale(1.07);opacity:.55}}
+@media (prefers-reduced-motion:reduce){#fx *,#rv *,#fx,#rv{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -149,6 +188,8 @@ h2 small{font-size:15px;font-weight:400;opacity:.7}
   <p id="olnamebox" hidden><label for="olname">השם שלך:</label><input id="olname" maxlength="24" autocomplete="nickname"></p>
   <div id="olbody"></div>
 </section>
+<div id="fx" hidden role="status" aria-live="polite" title="לחיצה לסגירה"></div>
+<div id="rv" hidden role="dialog" aria-modal="true" aria-label="הכרזה על הטבלה הכי טובה" aria-live="polite"><button id="rvskip" class="ghost">דילוג ⏭</button><div id="rvst"></div></div>
 <dialog id="lb" aria-label="תמונה מוגדלת">
   <button class="lbx" id="lbx" aria-label="סגירה">✕</button>
   <figure><div id="lbpic"></div><figcaption><b id="lbn"></b><span id="lbp"></span><small id="lbc"></small></figcaption></figure>
@@ -179,8 +220,8 @@ const P = {
 };
 const HE = {"Benjamin Netanyahu":"בנימין נתניהו","Eli Cohen":"אלי כהן","Amir Ohana":"אמיר אוחנה","Yariv Levin":"יריב לוין","Miri Regev":"מירי רגב","Israel Katz":"ישראל כ\"ץ","Gideon Sa'ar":"גדעון סער","Ofir Katz":"אופיר כץ","Talik Gvili":"טלי גואילי","Yoav Kisch":"יואב קיש","Yaakov Bardugo":"יעקב ברדוגו","Miki Zohar":"מיקי זוהר","Almog Cohen":"אלמוג כהן","Amichai Chikli":"עמיחי שיקלי","Elisha Medan":"אלישע מדן","David Peter":"דוד פטר","Moshe Saada":"משה סעדה","Haim Katz":"חיים כץ","Dudi Amsalem":"דודי אמסלם","Eti Atiya":"אתי עטייה","Boaz Bismuth":"בועז ביסמוט","David Bitan":"דוד ביטן","Shlomo Karhi":"שלמה קרעי","Nir Barkat":"ניר ברקת","Gila Gamliel":"גילה גמליאל","Eli Goldschmidt":"אלי גולדשמידט","Erez Tadmor":"ארז תדמור","Gadi Eisenkot":"גדי איזנקוט","Yoram Cohen":"יורם כהן","Orit Farkash-Hacohen":"אורית פרקש-הכהן","Adi Altschuler":"עדי אלטשולר","Matan Kahana":"מתן כהנא","Shaul Meridor":"שאול מרידור","Tair Ifergan":"תאיר איפרגן","Oshrat Gani Gonen":"אושרת גני גונן","Shira Shapira":"שירה שפירא","Inbar Harush Gity":"ענבר הרוש גיטי","Elazar Stern":"אלעזר שטרן","Kamil Abu Rokon":"כמיל אבו רוקון","Deborah Sharifian Bachar":"דבורה שריפיאן בכר","Alex Rif":"אלקס ריף","Inbar Yehezkeli Blilious":"ענבר יחזקאלי בליליוס","Roy Folkman":"רועי פולקמן","Israel Zari":"ישראל זרי","Tal Ohana":"טל אוחנה","Elyasaf Peretz":"אליסף פרץ","Yaffa Tebeje":"יפה טבג'ה","Nir Hagbi":"ניר חג'בי","Naftali Bennett":"נפתלי בנט","Yair Lapid":"יאיר לפיד","Keren Terner":"קרן טרנר","Meirav Ben-Ari":"מירב בן ארי","Liran Avishar Ben-Horin":"לירן אבישר בן חורין","Noam Tibon":"נעם תיבון","Michal Hirsch Negri":"מיכל הירש נגרי","Eitan Ginzburg":"איתן גינזבורג","Meirav Cohen":"מירב כהן","Yonatan Shalev":"יונתן שלו","Bruria Naim Erman":"ברוריה נעים ארמן","Ram Ben-Barak":"רם בן ברק","Yousef Jabareen":"יוסף ג'בארין","Ahmad Tibi":"אחמד טיבי","Faten Ghattas":"פאתן גטאס","Bakhar Awawdeh":"בכר עואודה","Ofer Cassif":"עופר כסיף","Youssef Atauna":"יוסף עטאונה","Maha Karkabi Sabbah":"מהא כרכבי סבאח","Ahmed Darawshe":"אחמד דראושה","Nihaya Washahi":"נהאיה ושאחי","Hassan Nassasra":"חסן א-נסאסרה","Haitham Zahalka":"היית'ם זחאלקה","Yair Golan":"יאיר גולן","Naama Lazimi":"נעמה לזימי","Gilad Kariv":"גלעד קריב","Efrat Rayten":"אפרת רייטן","Yaya Fink":"יאיא פינק","Gaby Lasky":"גבי לסקי","Omri Ronen":"עמרי רונן","Michal Rozin":"מיכל רוזין","Mansour Abbas":"מנסור עבאס","Yoav Segalovitz":"יואב סגלוביץ","Waleed Taha":"וליד טאהא","Waleed Alhwashla":"ואליד אלהואשלה","Iman Khatib-Yassin":"אימאן ח'טיב-יאסין","Yasir Hujeirat":"יאסר חוג'יראת","Ibrahim Al-Turi":"אברהים אל-טורי","Abd El-Karim Masri":"עבד אלכרים מסרי","Avigdor Lieberman":"אביגדור ליברמן","Rafi Ben Shitrit":"רפי בן שטרית","Talya Lankri":"טליה לנקרי","Oded Forer":"עודד פורר","Yulia Malinovsky":"יוליה מלינובסקי","Sharon Sharabi":"שרון שרעבי","Hamad Amar":"חמד עמאר","Itamar Ben-Gvir":"איתמר בן גביר","Tally Gotliv":"טלי גוטליב","Yitzhak Wasserlauf":"יצחק וסרלאוף","Amihai Eliyahu":"עמיחי אליהו","Limor Son Har-Melech":"לימור סון הר-מלך","Yitzhak Kroizer":"יצחק קרויזר","Hanamel Dorfman":"חנמאל דורפמן","Ya'akov Asher":"יעקב אשר","Yitzhak Goldknopf":"יצחק גולדקנופף","Yitzhak Pindrus":"יצחק פינדרוס","Meir Porush":"מאיר פרוש","Moshe Rosenthal":"משה רוזנטל","Eliakim Stark":"אליקים שטארק","Yehuda Weisfish":"יהודה וייספיש","Yinon Azulai":"ינון אזולאי","Michael Malchieli":"מיכאל מלכיאלי","Yoav Ben-Tzur":"יואב בן צור","Haim Biton":"חיים ביטון","Uriel Buso":"אוריאל בוסו","Yosef Taieb":"יוסף טייב","Bezalel Smotrich":"בצלאל סמוטריץ'","Orit Strook":"אורית סטרוק","Simcha Rothman":"שמחה רוטמן","Tzvika Mor":"צביקה מור","Itamar Eitam":"איתמר איתם","Moshe Feiglin":"משה פייגלין"};
 const PH = {'Likud':'הליכוד','Yashar':'ישר!','Together':'ביחד','Joint List':'הרשימה המשותפת','The Democrats':'הדמוקרטים',"Ra'am":'רע"מ','Yisrael Beiteinu':'ישראל ביתנו','Otzma Yehudit':'עוצמה יהודית','United Torah Judaism':'יהדות התורה','Shas':'ש"ס','Religious Zionist Party':'הציונות הדתית','Zehut':'זהות'};
-const IMG = {"Benjamin Netanyahu": "img/benjamin-netanyahu.jpg", "Eli Cohen": "img/eli-cohen.jpg", "Amir Ohana": "img/amir-ohana.jpg", "Yariv Levin": "img/yariv-levin.jpg", "Miri Regev": "img/miri-regev.jpg", "Israel Katz": "img/israel-katz.jpg", "Gideon Sa'ar": "img/gideon-sa-ar.jpg", "Ofir Katz": "img/ofir-katz.jpg", "Yoav Kisch": "img/yoav-kisch.jpg", "Yaakov Bardugo": "img/yaakov-bardugo.jpg", "Miki Zohar": "img/miki-zohar.jpg", "Almog Cohen": "img/almog-cohen.jpg", "Amichai Chikli": "img/amichai-chikli.jpg", "Elisha Medan": "img/elisha-medan.jpg", "Moshe Saada": "img/moshe-saada.jpg", "Haim Katz": "img/haim-katz.jpg", "Dudi Amsalem": "img/dudi-amsalem.jpg", "Eti Atiya": "img/eti-atiya.png", "Boaz Bismuth": "img/boaz-bismuth.jpg", "David Bitan": "img/david-bitan.jpg", "Shlomo Karhi": "img/shlomo-karhi.jpg", "Nir Barkat": "img/nir-barkat.jpg", "Gila Gamliel": "img/gila-gamliel.jpg", "Eli Goldschmidt": "img/eli-goldschmidt.jpg", "Erez Tadmor": "img/erez-tadmor.png", "Gadi Eisenkot": "img/gadi-eisenkot.jpg", "Yoram Cohen": "img/yoram-cohen.jpg", "Orit Farkash-Hacohen": "img/orit-farkash-hacohen.jpg", "Adi Altschuler": "img/adi-altschuler.jpg", "Matan Kahana": "img/matan-kahana.jpg", "Shaul Meridor": "img/shaul-meridor.jpg", "Tair Ifergan": "img/tair-ifergan.jpg", "Oshrat Gani Gonen": "img/oshrat-gani-gonen.jpg", "Shira Shapira": "img/shira-shapira.jpg", "Inbar Harush Gity": "img/inbar-harush-gity.jpg", "Elazar Stern": "img/elazar-stern.jpg", "Kamil Abu Rokon": "img/kamil-abu-rokon.jpg", "Deborah Sharifian Bachar": "img/deborah-sharifian-bachar.jpg", "Alex Rif": "img/alex-rif.jpg", "Inbar Yehezkeli Blilious": "img/inbar-yehezkeli-blilious.jpg", "Roy Folkman": "img/roy-folkman.jpg", "Israel Zari": "img/israel-zari.jpg", "Tal Ohana": "img/tal-ohana.jpg", "Elyasaf Peretz": "img/elyasaf-peretz.jpg", "Yaffa Tebeje": "img/yaffa-tebeje.jpg", "Nir Hagbi": "img/nir-hagbi.jpg", "Naftali Bennett": "img/naftali-bennett.jpg", "Yair Lapid": "img/yair-lapid.jpg", "Keren Terner": "img/keren-terner.jpg", "Meirav Ben-Ari": "img/meirav-ben-ari.jpg", "Liran Avishar Ben-Horin": "img/liran-avishar-ben-horin.jpg", "Noam Tibon": "img/noam-tibon.jpg", "Michal Hirsch Negri": "img/michal-hirsch-negri.jpg", "Eitan Ginzburg": "img/eitan-ginzburg.jpg", "Meirav Cohen": "img/meirav-cohen.jpg", "Yonatan Shalev": "img/yonatan-shalev.jpg", "Bruria Naim Erman": "img/bruria-naim-erman.jpg", "Ram Ben-Barak": "img/ram-ben-barak.jpg", "Yousef Jabareen": "img/yousef-jabareen.jpg", "Ahmad Tibi": "img/ahmad-tibi.jpg", "Faten Ghattas": "img/faten-ghattas.jpg", "Bakhar Awawdeh": "img/bakhar-awawdeh.jpg", "Ofer Cassif": "img/ofer-cassif.jpg", "Youssef Atauna": "img/youssef-atauna.jpg", "Maha Karkabi Sabbah": "img/maha-karkabi-sabbah.jpg", "Ahmed Darawshe": "img/ahmed-darawshe.jpg", "Nihaya Washahi": "img/nihaya-washahi.jpg", "Hassan Nassasra": "img/hassan-nassasra.jpg", "Haitham Zahalka": "img/haitham-zahalka.jpg", "Yair Golan": "img/yair-golan.jpg", "Naama Lazimi": "img/naama-lazimi.jpg", "Gilad Kariv": "img/gilad-kariv.jpg", "Efrat Rayten": "img/efrat-rayten.jpg", "Yaya Fink": "img/yaya-fink.jpg", "Gaby Lasky": "img/gaby-lasky.jpg", "Omri Ronen": "img/omri-ronen.jpg", "Michal Rozin": "img/michal-rozin.jpg", "Mansour Abbas": "img/mansour-abbas.jpg", "Yoav Segalovitz": "img/yoav-segalovitz.jpg", "Waleed Taha": "img/waleed-taha.jpg", "Waleed Alhwashla": "img/waleed-alhwashla.jpg", "Iman Khatib-Yassin": "img/iman-khatib-yassin.jpg", "Yasir Hujeirat": "img/yasir-hujeirat.jpg", "Ibrahim Al-Turi": "img/ibrahim-al-turi.jpg", "Abd El-Karim Masri": "img/abd-el-karim-masri.jpg", "Avigdor Lieberman": "img/avigdor-lieberman.jpg", "Rafi Ben Shitrit": "img/rafi-ben-shitrit.jpg", "Talya Lankri": "img/talya-lankri.jpg", "Oded Forer": "img/oded-forer.jpg", "Yulia Malinovsky": "img/yulia-malinovsky.jpg", "Sharon Sharabi": "img/sharon-sharabi.jpg", "Hamad Amar": "img/hamad-amar.jpg", "Itamar Ben-Gvir": "img/itamar-ben-gvir.jpg", "Tally Gotliv": "img/tally-gotliv.jpg", "Yitzhak Wasserlauf": "img/yitzhak-wasserlauf.jpg", "Amihai Eliyahu": "img/amihai-eliyahu.jpg", "Limor Son Har-Melech": "img/limor-son-har-melech.jpg", "Yitzhak Kroizer": "img/yitzhak-kroizer.jpg", "Hanamel Dorfman": "img/hanamel-dorfman.png", "Ya'akov Asher": "img/ya-akov-asher.jpg", "Yitzhak Goldknopf": "img/yitzhak-goldknopf.jpg", "Yitzhak Pindrus": "img/yitzhak-pindrus.jpg", "Meir Porush": "img/meir-porush.jpg", "Moshe Rosenthal": "img/moshe-rosenthal.jpg", "Eliakim Stark": "img/eliakim-stark.jpg", "Yehuda Weisfish": "img/yehuda-weisfish.jpg", "Yinon Azulai": "img/yinon-azulai.jpg", "Michael Malchieli": "img/michael-malchieli.jpg", "Yoav Ben-Tzur": "img/yoav-ben-tzur.jpg", "Haim Biton": "img/haim-biton.jpg", "Uriel Buso": "img/uriel-buso.jpg", "Yosef Taieb": "img/yosef-taieb.jpg", "Bezalel Smotrich": "img/bezalel-smotrich.jpg", "Orit Strook": "img/orit-strook.jpg", "Simcha Rothman": "img/simcha-rothman.jpg", "Tzvika Mor": "img/tzvika-mor.jpg", "Itamar Eitam": "img/itamar-eitam.jpg", "Moshe Feiglin": "img/moshe-feiglin.jpg"};
-const LG = {"Benjamin Netanyahu": "img/lg/benjamin-netanyahu.jpg", "Eli Cohen": "img/lg/eli-cohen.jpg", "Amir Ohana": "img/lg/amir-ohana.jpg", "Yariv Levin": "img/lg/yariv-levin.jpg", "Miri Regev": "img/lg/miri-regev.jpg", "Israel Katz": "img/lg/israel-katz.jpg", "Gideon Sa'ar": "img/lg/gideon-sa-ar.jpg", "Ofir Katz": "img/lg/ofir-katz.jpg", "Yoav Kisch": "img/lg/yoav-kisch.jpg", "Yaakov Bardugo": "img/lg/yaakov-bardugo.jpg", "Miki Zohar": "img/lg/miki-zohar.jpg", "Almog Cohen": "img/lg/almog-cohen.jpg", "Amichai Chikli": "img/lg/amichai-chikli.jpg", "Elisha Medan": "img/lg/elisha-medan.jpg", "Moshe Saada": "img/lg/moshe-saada.jpg", "Haim Katz": "img/lg/haim-katz.jpg", "Dudi Amsalem": "img/lg/dudi-amsalem.jpg", "Eti Atiya": "img/lg/eti-atiya.png", "Boaz Bismuth": "img/lg/boaz-bismuth.jpg", "David Bitan": "img/lg/david-bitan.jpg", "Shlomo Karhi": "img/lg/shlomo-karhi.jpg", "Nir Barkat": "img/lg/nir-barkat.jpg", "Gila Gamliel": "img/lg/gila-gamliel.jpg", "Eli Goldschmidt": "img/lg/eli-goldschmidt.jpg", "Erez Tadmor": "img/lg/erez-tadmor.png", "Gadi Eisenkot": "img/lg/gadi-eisenkot.jpg", "Yoram Cohen": "img/lg/yoram-cohen.jpg", "Orit Farkash-Hacohen": "img/lg/orit-farkash-hacohen.jpg", "Adi Altschuler": "img/lg/adi-altschuler.jpg", "Matan Kahana": "img/lg/matan-kahana.jpg", "Shaul Meridor": "img/lg/shaul-meridor.jpg", "Tair Ifergan": "img/lg/tair-ifergan.jpg", "Oshrat Gani Gonen": "img/lg/oshrat-gani-gonen.jpg", "Shira Shapira": "img/lg/shira-shapira.jpg", "Inbar Harush Gity": "img/lg/inbar-harush-gity.jpg", "Elazar Stern": "img/lg/elazar-stern.jpg", "Kamil Abu Rokon": "img/lg/kamil-abu-rokon.jpg", "Deborah Sharifian Bachar": "img/lg/deborah-sharifian-bachar.jpg", "Alex Rif": "img/lg/alex-rif.jpg", "Inbar Yehezkeli Blilious": "img/lg/inbar-yehezkeli-blilious.jpg", "Roy Folkman": "img/lg/roy-folkman.jpg", "Israel Zari": "img/lg/israel-zari.jpg", "Tal Ohana": "img/lg/tal-ohana.jpg", "Elyasaf Peretz": "img/lg/elyasaf-peretz.jpg", "Yaffa Tebeje": "img/lg/yaffa-tebeje.jpg", "Nir Hagbi": "img/lg/nir-hagbi.jpg", "Naftali Bennett": "img/lg/naftali-bennett.jpg", "Yair Lapid": "img/lg/yair-lapid.jpg", "Keren Terner": "img/lg/keren-terner.jpg", "Meirav Ben-Ari": "img/lg/meirav-ben-ari.jpg", "Liran Avishar Ben-Horin": "img/lg/liran-avishar-ben-horin.jpg", "Noam Tibon": "img/lg/noam-tibon.jpg", "Michal Hirsch Negri": "img/lg/michal-hirsch-negri.jpg", "Eitan Ginzburg": "img/lg/eitan-ginzburg.jpg", "Meirav Cohen": "img/lg/meirav-cohen.jpg", "Yonatan Shalev": "img/lg/yonatan-shalev.jpg", "Bruria Naim Erman": "img/lg/bruria-naim-erman.jpg", "Ram Ben-Barak": "img/lg/ram-ben-barak.jpg", "Yousef Jabareen": "img/lg/yousef-jabareen.jpg", "Ahmad Tibi": "img/lg/ahmad-tibi.jpg", "Faten Ghattas": "img/lg/faten-ghattas.jpg", "Bakhar Awawdeh": "img/lg/bakhar-awawdeh.jpg", "Ofer Cassif": "img/lg/ofer-cassif.jpg", "Youssef Atauna": "img/lg/youssef-atauna.jpg", "Maha Karkabi Sabbah": "img/lg/maha-karkabi-sabbah.jpg", "Ahmed Darawshe": "img/lg/ahmed-darawshe.jpg", "Nihaya Washahi": "img/lg/nihaya-washahi.jpg", "Hassan Nassasra": "img/lg/hassan-nassasra.jpg", "Haitham Zahalka": "img/lg/haitham-zahalka.jpg", "Yair Golan": "img/lg/yair-golan.jpg", "Naama Lazimi": "img/lg/naama-lazimi.jpg", "Gilad Kariv": "img/lg/gilad-kariv.jpg", "Efrat Rayten": "img/lg/efrat-rayten.jpg", "Yaya Fink": "img/lg/yaya-fink.jpg", "Gaby Lasky": "img/lg/gaby-lasky.jpg", "Omri Ronen": "img/lg/omri-ronen.jpg", "Michal Rozin": "img/lg/michal-rozin.jpg", "Mansour Abbas": "img/lg/mansour-abbas.jpg", "Yoav Segalovitz": "img/lg/yoav-segalovitz.jpg", "Waleed Taha": "img/lg/waleed-taha.jpg", "Waleed Alhwashla": "img/lg/waleed-alhwashla.jpg", "Iman Khatib-Yassin": "img/lg/iman-khatib-yassin.jpg", "Yasir Hujeirat": "img/lg/yasir-hujeirat.jpg", "Ibrahim Al-Turi": "img/lg/ibrahim-al-turi.jpg", "Abd El-Karim Masri": "img/lg/abd-el-karim-masri.jpg", "Avigdor Lieberman": "img/lg/avigdor-lieberman.jpg", "Rafi Ben Shitrit": "img/lg/rafi-ben-shitrit.jpg", "Talya Lankri": "img/lg/talya-lankri.jpg", "Oded Forer": "img/lg/oded-forer.jpg", "Yulia Malinovsky": "img/lg/yulia-malinovsky.jpg", "Sharon Sharabi": "img/lg/sharon-sharabi.jpg", "Hamad Amar": "img/lg/hamad-amar.jpg", "Itamar Ben-Gvir": "img/lg/itamar-ben-gvir.jpg", "Tally Gotliv": "img/lg/tally-gotliv.jpg", "Yitzhak Wasserlauf": "img/lg/yitzhak-wasserlauf.jpg", "Amihai Eliyahu": "img/lg/amihai-eliyahu.jpg", "Limor Son Har-Melech": "img/lg/limor-son-har-melech.jpg", "Yitzhak Kroizer": "img/lg/yitzhak-kroizer.jpg", "Hanamel Dorfman": "img/lg/hanamel-dorfman.png", "Ya'akov Asher": "img/lg/ya-akov-asher.jpg", "Yitzhak Goldknopf": "img/lg/yitzhak-goldknopf.jpg", "Yitzhak Pindrus": "img/lg/yitzhak-pindrus.jpg", "Meir Porush": "img/lg/meir-porush.jpg", "Moshe Rosenthal": "img/lg/moshe-rosenthal.jpg", "Eliakim Stark": "img/lg/eliakim-stark.jpg", "Yehuda Weisfish": "img/lg/yehuda-weisfish.jpg", "Yinon Azulai": "img/lg/yinon-azulai.jpg", "Michael Malchieli": "img/lg/michael-malchieli.jpg", "Yoav Ben-Tzur": "img/lg/yoav-ben-tzur.jpg", "Haim Biton": "img/lg/haim-biton.jpg", "Uriel Buso": "img/lg/uriel-buso.jpg", "Yosef Taieb": "img/lg/yosef-taieb.jpg", "Bezalel Smotrich": "img/lg/bezalel-smotrich.jpg", "Orit Strook": "img/lg/orit-strook.jpg", "Simcha Rothman": "img/lg/simcha-rothman.jpg", "Tzvika Mor": "img/lg/tzvika-mor.jpg", "Itamar Eitam": "img/lg/itamar-eitam.jpg", "Moshe Feiglin": "img/lg/moshe-feiglin.jpg"};
+const IMG = {"Benjamin Netanyahu": "img/benjamin-netanyahu.webp", "Eli Cohen": "img/eli-cohen.webp", "Amir Ohana": "img/amir-ohana.webp", "Yariv Levin": "img/yariv-levin.webp", "Miri Regev": "img/miri-regev.webp", "Israel Katz": "img/israel-katz.webp", "Gideon Sa'ar": "img/gideon-sa-ar.webp", "Ofir Katz": "img/ofir-katz.webp", "Yoav Kisch": "img/yoav-kisch.webp", "Yaakov Bardugo": "img/yaakov-bardugo.webp", "Miki Zohar": "img/miki-zohar.webp", "Almog Cohen": "img/almog-cohen.webp", "Amichai Chikli": "img/amichai-chikli.webp", "Elisha Medan": "img/elisha-medan.webp", "Moshe Saada": "img/moshe-saada.webp", "Haim Katz": "img/haim-katz.webp", "Dudi Amsalem": "img/dudi-amsalem.webp", "Eti Atiya": "img/eti-atiya.webp", "Boaz Bismuth": "img/boaz-bismuth.webp", "David Bitan": "img/david-bitan.webp", "Shlomo Karhi": "img/shlomo-karhi.webp", "Nir Barkat": "img/nir-barkat.webp", "Gila Gamliel": "img/gila-gamliel.webp", "Eli Goldschmidt": "img/eli-goldschmidt.webp", "Erez Tadmor": "img/erez-tadmor.webp", "Gadi Eisenkot": "img/gadi-eisenkot.webp", "Yoram Cohen": "img/yoram-cohen.webp", "Orit Farkash-Hacohen": "img/orit-farkash-hacohen.webp", "Adi Altschuler": "img/adi-altschuler.webp", "Matan Kahana": "img/matan-kahana.webp", "Shaul Meridor": "img/shaul-meridor.webp", "Tair Ifergan": "img/tair-ifergan.webp", "Oshrat Gani Gonen": "img/oshrat-gani-gonen.webp", "Shira Shapira": "img/shira-shapira.webp", "Inbar Harush Gity": "img/inbar-harush-gity.webp", "Elazar Stern": "img/elazar-stern.webp", "Kamil Abu Rokon": "img/kamil-abu-rokon.webp", "Deborah Sharifian Bachar": "img/deborah-sharifian-bachar.webp", "Alex Rif": "img/alex-rif.webp", "Inbar Yehezkeli Blilious": "img/inbar-yehezkeli-blilious.webp", "Roy Folkman": "img/roy-folkman.webp", "Israel Zari": "img/israel-zari.webp", "Tal Ohana": "img/tal-ohana.webp", "Elyasaf Peretz": "img/elyasaf-peretz.webp", "Yaffa Tebeje": "img/yaffa-tebeje.webp", "Nir Hagbi": "img/nir-hagbi.webp", "Naftali Bennett": "img/naftali-bennett.webp", "Yair Lapid": "img/yair-lapid.webp", "Keren Terner": "img/keren-terner.webp", "Meirav Ben-Ari": "img/meirav-ben-ari.webp", "Liran Avishar Ben-Horin": "img/liran-avishar-ben-horin.webp", "Noam Tibon": "img/noam-tibon.webp", "Michal Hirsch Negri": "img/michal-hirsch-negri.webp", "Eitan Ginzburg": "img/eitan-ginzburg.webp", "Meirav Cohen": "img/meirav-cohen.webp", "Yonatan Shalev": "img/yonatan-shalev.webp", "Bruria Naim Erman": "img/bruria-naim-erman.webp", "Ram Ben-Barak": "img/ram-ben-barak.webp", "Yousef Jabareen": "img/yousef-jabareen.webp", "Ahmad Tibi": "img/ahmad-tibi.webp", "Faten Ghattas": "img/faten-ghattas.webp", "Bakhar Awawdeh": "img/bakhar-awawdeh.webp", "Ofer Cassif": "img/ofer-cassif.webp", "Youssef Atauna": "img/youssef-atauna.webp", "Maha Karkabi Sabbah": "img/maha-karkabi-sabbah.webp", "Ahmed Darawshe": "img/ahmed-darawshe.webp", "Nihaya Washahi": "img/nihaya-washahi.webp", "Hassan Nassasra": "img/hassan-nassasra.webp", "Haitham Zahalka": "img/haitham-zahalka.webp", "Yair Golan": "img/yair-golan.webp", "Naama Lazimi": "img/naama-lazimi.webp", "Gilad Kariv": "img/gilad-kariv.webp", "Efrat Rayten": "img/efrat-rayten.webp", "Yaya Fink": "img/yaya-fink.webp", "Gaby Lasky": "img/gaby-lasky.webp", "Omri Ronen": "img/omri-ronen.webp", "Michal Rozin": "img/michal-rozin.webp", "Mansour Abbas": "img/mansour-abbas.webp", "Yoav Segalovitz": "img/yoav-segalovitz.webp", "Waleed Taha": "img/waleed-taha.webp", "Waleed Alhwashla": "img/waleed-alhwashla.webp", "Iman Khatib-Yassin": "img/iman-khatib-yassin.webp", "Yasir Hujeirat": "img/yasir-hujeirat.webp", "Ibrahim Al-Turi": "img/ibrahim-al-turi.webp", "Abd El-Karim Masri": "img/abd-el-karim-masri.webp", "Avigdor Lieberman": "img/avigdor-lieberman.webp", "Rafi Ben Shitrit": "img/rafi-ben-shitrit.webp", "Talya Lankri": "img/talya-lankri.webp", "Oded Forer": "img/oded-forer.webp", "Yulia Malinovsky": "img/yulia-malinovsky.webp", "Sharon Sharabi": "img/sharon-sharabi.webp", "Hamad Amar": "img/hamad-amar.webp", "Itamar Ben-Gvir": "img/itamar-ben-gvir.webp", "Tally Gotliv": "img/tally-gotliv.webp", "Yitzhak Wasserlauf": "img/yitzhak-wasserlauf.webp", "Amihai Eliyahu": "img/amihai-eliyahu.webp", "Limor Son Har-Melech": "img/limor-son-har-melech.webp", "Yitzhak Kroizer": "img/yitzhak-kroizer.webp", "Hanamel Dorfman": "img/hanamel-dorfman.webp", "Ya'akov Asher": "img/ya-akov-asher.webp", "Yitzhak Goldknopf": "img/yitzhak-goldknopf.webp", "Yitzhak Pindrus": "img/yitzhak-pindrus.webp", "Meir Porush": "img/meir-porush.webp", "Moshe Rosenthal": "img/moshe-rosenthal.webp", "Eliakim Stark": "img/eliakim-stark.webp", "Yehuda Weisfish": "img/yehuda-weisfish.webp", "Yinon Azulai": "img/yinon-azulai.webp", "Michael Malchieli": "img/michael-malchieli.webp", "Yoav Ben-Tzur": "img/yoav-ben-tzur.webp", "Haim Biton": "img/haim-biton.webp", "Uriel Buso": "img/uriel-buso.webp", "Yosef Taieb": "img/yosef-taieb.webp", "Bezalel Smotrich": "img/bezalel-smotrich.webp", "Orit Strook": "img/orit-strook.webp", "Simcha Rothman": "img/simcha-rothman.webp", "Tzvika Mor": "img/tzvika-mor.webp", "Itamar Eitam": "img/itamar-eitam.webp", "Moshe Feiglin": "img/moshe-feiglin.webp"};
+const LG = {"Benjamin Netanyahu": "img/lg/benjamin-netanyahu.webp", "Eli Cohen": "img/lg/eli-cohen.webp", "Amir Ohana": "img/lg/amir-ohana.webp", "Yariv Levin": "img/lg/yariv-levin.webp", "Miri Regev": "img/lg/miri-regev.webp", "Israel Katz": "img/lg/israel-katz.webp", "Gideon Sa'ar": "img/lg/gideon-sa-ar.webp", "Ofir Katz": "img/lg/ofir-katz.webp", "Yoav Kisch": "img/lg/yoav-kisch.webp", "Yaakov Bardugo": "img/lg/yaakov-bardugo.webp", "Miki Zohar": "img/lg/miki-zohar.webp", "Almog Cohen": "img/lg/almog-cohen.webp", "Amichai Chikli": "img/lg/amichai-chikli.webp", "Elisha Medan": "img/lg/elisha-medan.webp", "Moshe Saada": "img/lg/moshe-saada.webp", "Haim Katz": "img/lg/haim-katz.webp", "Dudi Amsalem": "img/lg/dudi-amsalem.webp", "Eti Atiya": "img/lg/eti-atiya.webp", "Boaz Bismuth": "img/lg/boaz-bismuth.webp", "David Bitan": "img/lg/david-bitan.webp", "Shlomo Karhi": "img/lg/shlomo-karhi.webp", "Nir Barkat": "img/lg/nir-barkat.webp", "Gila Gamliel": "img/lg/gila-gamliel.webp", "Eli Goldschmidt": "img/lg/eli-goldschmidt.webp", "Erez Tadmor": "img/lg/erez-tadmor.webp", "Gadi Eisenkot": "img/lg/gadi-eisenkot.webp", "Yoram Cohen": "img/lg/yoram-cohen.webp", "Orit Farkash-Hacohen": "img/lg/orit-farkash-hacohen.webp", "Adi Altschuler": "img/lg/adi-altschuler.webp", "Matan Kahana": "img/lg/matan-kahana.webp", "Shaul Meridor": "img/lg/shaul-meridor.webp", "Tair Ifergan": "img/lg/tair-ifergan.webp", "Oshrat Gani Gonen": "img/lg/oshrat-gani-gonen.webp", "Shira Shapira": "img/lg/shira-shapira.webp", "Inbar Harush Gity": "img/lg/inbar-harush-gity.webp", "Elazar Stern": "img/lg/elazar-stern.webp", "Kamil Abu Rokon": "img/lg/kamil-abu-rokon.webp", "Deborah Sharifian Bachar": "img/lg/deborah-sharifian-bachar.webp", "Alex Rif": "img/lg/alex-rif.webp", "Inbar Yehezkeli Blilious": "img/lg/inbar-yehezkeli-blilious.webp", "Roy Folkman": "img/lg/roy-folkman.webp", "Israel Zari": "img/lg/israel-zari.webp", "Tal Ohana": "img/lg/tal-ohana.webp", "Elyasaf Peretz": "img/lg/elyasaf-peretz.webp", "Yaffa Tebeje": "img/lg/yaffa-tebeje.webp", "Nir Hagbi": "img/lg/nir-hagbi.webp", "Naftali Bennett": "img/lg/naftali-bennett.webp", "Yair Lapid": "img/lg/yair-lapid.webp", "Keren Terner": "img/lg/keren-terner.webp", "Meirav Ben-Ari": "img/lg/meirav-ben-ari.webp", "Liran Avishar Ben-Horin": "img/lg/liran-avishar-ben-horin.webp", "Noam Tibon": "img/lg/noam-tibon.webp", "Michal Hirsch Negri": "img/lg/michal-hirsch-negri.webp", "Eitan Ginzburg": "img/lg/eitan-ginzburg.webp", "Meirav Cohen": "img/lg/meirav-cohen.webp", "Yonatan Shalev": "img/lg/yonatan-shalev.webp", "Bruria Naim Erman": "img/lg/bruria-naim-erman.webp", "Ram Ben-Barak": "img/lg/ram-ben-barak.webp", "Yousef Jabareen": "img/lg/yousef-jabareen.webp", "Ahmad Tibi": "img/lg/ahmad-tibi.webp", "Faten Ghattas": "img/lg/faten-ghattas.webp", "Bakhar Awawdeh": "img/lg/bakhar-awawdeh.webp", "Ofer Cassif": "img/lg/ofer-cassif.webp", "Youssef Atauna": "img/lg/youssef-atauna.webp", "Maha Karkabi Sabbah": "img/lg/maha-karkabi-sabbah.webp", "Ahmed Darawshe": "img/lg/ahmed-darawshe.webp", "Nihaya Washahi": "img/lg/nihaya-washahi.webp", "Hassan Nassasra": "img/lg/hassan-nassasra.webp", "Haitham Zahalka": "img/lg/haitham-zahalka.webp", "Yair Golan": "img/lg/yair-golan.webp", "Naama Lazimi": "img/lg/naama-lazimi.webp", "Gilad Kariv": "img/lg/gilad-kariv.webp", "Efrat Rayten": "img/lg/efrat-rayten.webp", "Yaya Fink": "img/lg/yaya-fink.webp", "Gaby Lasky": "img/lg/gaby-lasky.webp", "Omri Ronen": "img/lg/omri-ronen.webp", "Michal Rozin": "img/lg/michal-rozin.webp", "Mansour Abbas": "img/lg/mansour-abbas.webp", "Yoav Segalovitz": "img/lg/yoav-segalovitz.webp", "Waleed Taha": "img/lg/waleed-taha.webp", "Waleed Alhwashla": "img/lg/waleed-alhwashla.webp", "Iman Khatib-Yassin": "img/lg/iman-khatib-yassin.webp", "Yasir Hujeirat": "img/lg/yasir-hujeirat.webp", "Ibrahim Al-Turi": "img/lg/ibrahim-al-turi.webp", "Abd El-Karim Masri": "img/lg/abd-el-karim-masri.webp", "Avigdor Lieberman": "img/lg/avigdor-lieberman.webp", "Rafi Ben Shitrit": "img/lg/rafi-ben-shitrit.webp", "Talya Lankri": "img/lg/talya-lankri.webp", "Oded Forer": "img/lg/oded-forer.webp", "Yulia Malinovsky": "img/lg/yulia-malinovsky.webp", "Sharon Sharabi": "img/lg/sharon-sharabi.webp", "Hamad Amar": "img/lg/hamad-amar.webp", "Itamar Ben-Gvir": "img/lg/itamar-ben-gvir.webp", "Tally Gotliv": "img/lg/tally-gotliv.webp", "Yitzhak Wasserlauf": "img/lg/yitzhak-wasserlauf.webp", "Amihai Eliyahu": "img/lg/amihai-eliyahu.webp", "Limor Son Har-Melech": "img/lg/limor-son-har-melech.webp", "Yitzhak Kroizer": "img/lg/yitzhak-kroizer.webp", "Hanamel Dorfman": "img/lg/hanamel-dorfman.webp", "Ya'akov Asher": "img/lg/ya-akov-asher.webp", "Yitzhak Goldknopf": "img/lg/yitzhak-goldknopf.webp", "Yitzhak Pindrus": "img/lg/yitzhak-pindrus.webp", "Meir Porush": "img/lg/meir-porush.webp", "Moshe Rosenthal": "img/lg/moshe-rosenthal.webp", "Eliakim Stark": "img/lg/eliakim-stark.webp", "Yehuda Weisfish": "img/lg/yehuda-weisfish.webp", "Yinon Azulai": "img/lg/yinon-azulai.webp", "Michael Malchieli": "img/lg/michael-malchieli.webp", "Yoav Ben-Tzur": "img/lg/yoav-ben-tzur.webp", "Haim Biton": "img/lg/haim-biton.webp", "Uriel Buso": "img/lg/uriel-buso.webp", "Yosef Taieb": "img/lg/yosef-taieb.webp", "Bezalel Smotrich": "img/lg/bezalel-smotrich.webp", "Orit Strook": "img/lg/orit-strook.webp", "Simcha Rothman": "img/lg/simcha-rothman.webp", "Tzvika Mor": "img/lg/tzvika-mor.webp", "Itamar Eitam": "img/lg/itamar-eitam.webp", "Moshe Feiglin": "img/lg/moshe-feiglin.webp"};
 const CR = [["Benjamin Netanyahu", "אבי אוחיון", "CC BY-SA 3.0"], ["Eli Cohen", "Ofir Abe (אופיר אייבי)", "CC BY-SA 4.0"], ["Amir Ohana", "אבי אוחיון", "CC BY-SA 3.0"], ["Yariv Levin", "אבי אוחיון", "CC BY-SA 3.0"], ["Miri Regev", "בן חדד - Ben Haddad", "CC BY-SA 4.0"], ["Israel Katz", "U.S. Embassy Jerusalem", "CC BY 2.0"], ["Gideon Sa'ar", "שרון גבאי", "CC BY-SA 4.0"], ["Ofir Katz", "שרון גבאי", "CC BY-SA 4.0"], ["Yoav Kisch", "שלומי אמסלם", "CC BY-SA 4.0"], ["Yaakov Bardugo", "סטודיו תומאס תומר שלום (www.studio-thomas.co.il)", "CC BY-SA 3.0"], ["Miki Zohar", "צלם: אורן כהן", "CC BY-SA 4.0"], ["Almog Cohen", "יוסי לוגסי פלשמן", "CC BY-SA 3.0"], ["Amichai Chikli", "ראובן קופיצינסקי , צלם 053514246", "CC BY-SA 4.0"], ["Elisha Medan", "שלומי שלמוני", "CC BY-SA 3.0"], ["Moshe Saada", "רונן חורש", "CC BY-SA 4.0"], ["Haim Katz", "אבי אוחיון", "CC BY-SA 3.0"], ["Dudi Amsalem", "נתי גולד (Nati Gold)", "CC BY-SA 3.0"], ["Eti Atiya", "ליאת לומברזו", "CC BY-SA 4.0"], ["Boaz Bismuth", "אריק סולטן", "CC BY-SA 4.0"], ["David Bitan", "נתי שוחט", "CC BY-SA 4.0"], ["Shlomo Karhi", "Hagar Cohen (הגר כהן)", "CC BY-SA 4.0"], ["Nir Barkat", "אבי אוחיון", "CC BY-SA 3.0"], ["Gila Gamliel", "חיים צח", "CC BY-SA 3.0"], ["Eli Goldschmidt", "דני שם-טוב", "CC BY-SA 4.0"], ["Erez Tadmor", "שירה חדשה", "CC0"], ["Gadi Eisenkot", "יהב טרודלר (Yahav Trudler - Yahav Studio‬‏)", "CC BY-SA 3.0"], ["Yoram Cohen", "עמוס בן גרשון, לשכת העיתונות הממשלתית via e Spokesperson unit of the President of Israel - דוברות בית הנשיא", "CC BY-SA 3.0"], ["Orit Farkash-Hacohen", "ינאי יחיאל", "CC BY-SA 4.0"], ["Adi Altschuler", "אלירן אביטל", "CC BY-SA 3.0"], ["Matan Kahana", "יצחק הררי", "CC BY-SA 4.0"], ["Shaul Meridor", "Family member", "CC BY-SA 4.0"], ["Tair Ifergan", "אור פרבוזניק", "CC BY-SA 3.0"], ["Oshrat Gani Gonen", "אלון מצקין", "CC BY-SA 4.0"], ["Shira Shapira", "אלעד מלכה", "CC BY-SA 3.0"], ["Inbar Harush Gity", "יהב טרודלר", "CC BY-SA 3.0"], ["Elazar Stern", "נתי שוחט", "CC BY-SA 4.0"], ["Kamil Abu Rokon", "נאור אזרזר", "CC BY-SA 3.0"], ["Deborah Sharifian Bachar", "יהב טרודלר", "CC BY-SA 3.0"], ["Alex Rif", "יהב טרודלר", "CC BY-SA 4.0"], ["Inbar Yehezkeli Blilious", "Nizzan Cohen", "CC BY 4.0"], ["Roy Folkman", "נתי שוחט", "CC BY-SA 4.0"], ["Israel Zari", "עדרמ", "CC0"], ["Tal Ohana", "Noam Furer", "CC0"], ["Elyasaf Peretz", "Yahav Trudler (יהב טרודלר)", "CC BY-SA 3.0"], ["Yaffa Tebeje", "יהב טרודלר", "CC BY-SA 3.0"], ["Nir Hagbi", "שרון גבאי", "CC BY-SA 4.0"], ["Naftali Bennett", "אבי אוחיון", "CC BY-SA 3.0"], ["Yair Lapid", "אבי אוחיון", "CC BY-SA 3.0"], ["Keren Terner", "טל גבעוני", "CC BY-SA 3.0"], ["Meirav Ben-Ari", "Yahav Trudler (יהב טרודלר)", "CC BY-SA 3.0"], ["Liran Avishar Ben-Horin", "נועם מושקוביץ", "CC BY-SA 4.0"], ["Noam Tibon", "דובר צה\"ל", "CC BY-SA 3.0"], ["Michal Hirsch Negri", "אלעד גוטמן", "CC BY-SA 4.0"], ["Eitan Ginzburg", "raanana", "CC BY-SA 4.0"], ["Meirav Cohen", "שלומי אמסלם", "CC BY-SA 4.0"], ["Yonatan Shalev", "נועם עטייה", "CC BY-SA 3.0"], ["Bruria Naim Erman", "Itay Shaked (איתי שקד)", "CC BY-SA 4.0"], ["Ram Ben-Barak", "יצחק הררי", "CC BY-SA 4.0"], ["Yousef Jabareen", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Ahmad Tibi", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Faten Ghattas", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Bakhar Awawdeh", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Ofer Cassif", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Youssef Atauna", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Maha Karkabi Sabbah", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Ahmed Darawshe", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Nihaya Washahi", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Hassan Nassasra", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Haitham Zahalka", "ורד ג'ראיסי", "CC BY-SA 3.0"], ["Yair Golan", "שלומי אמסלם", "CC BY-SA 4.0"], ["Naama Lazimi", "Mayan Tarabish (מעיין טרביש)", "CC BY-SA 4.0"], ["Gilad Kariv", "שלומי אמסלם", "CC BY-SA 4.0"], ["Efrat Rayten", "שי פרנקו", "CC BY-SA 4.0"], ["Yaya Fink", "Roby Yahav (רובי יהב)", "CC BY-SA 3.0"], ["Gaby Lasky", "צלם הכנסת", "CC BY-SA 4.0"], ["Omri Ronen", "Asaf Ben Zichri (אסף בן זכרי)", "CC BY-SA 3.0"], ["Michal Rozin", "אלעד מלכה", "CC BY-SA 3.0"], ["Mansour Abbas", "שרון גבאי", "CC BY-SA 4.0"], ["Yoav Segalovitz", "שרון גבאי", "CC BY-SA 4.0"], ["Waleed Taha", "שרון גבאי", "CC BY 4.0"], ["Waleed Alhwashla", "שרון גבאי", "CC BY-SA 4.0"], ["Iman Khatib-Yassin", "שרון גבאי", "CC BY-SA 4.0"], ["Yasir Hujeirat", "שרון גבאי", "CC BY 4.0"], ["Ibrahim Al-Turi", "שרון גבאי", "CC BY 4.0"], ["Abd El-Karim Masri", "שרון גבאי", "CC BY 4.0"], ["Avigdor Lieberman", "הילה אלמשעלי", "CC BY-SA 3.0"], ["Rafi Ben Shitrit", "הילה אלמשעלי", "CC BY-SA 3.0"], ["Talya Lankri", "הילה אלמשעלי", "CC BY-SA 3.0"], ["Oded Forer", "שלומי אמסלם", "CC BY-SA 4.0"], ["Yulia Malinovsky", "Adlerj1990", "CC0"], ["Sharon Sharabi", "אלעד גולדשטיין (Elad Goldstein‬‏)", "CC BY 3.0"], ["Hamad Amar", "נתי שוחט", "CC BY-SA 4.0"], ["Itamar Ben-Gvir", "אלון נוריאל", "CC BY-SA 3.0"], ["Tally Gotliv", "Tali Gottlieb", "CC BY 4.0"], ["Yitzhak Wasserlauf", "יוסי לוגסי פלשמן", "CC BY-SA 3.0"], ["Amihai Eliyahu", "יוסי לוגסי פלשמן", "CC BY-SA 3.0"], ["Limor Son Har-Melech", "יוסי לוגסי פלשמן", "CC BY-SA 3.0"], ["Yitzhak Kroizer", "Bonydor", "CC0"], ["Hanamel Dorfman", "Vik8733", "CC0"], ["Ya'akov Asher", "Yossistinknesset", "CC BY-SA 4.0"], ["Yitzhak Goldknopf", "אבי אוחיון", "CC BY-SA 3.0"], ["Yitzhak Pindrus", "שלומי כהן", "CC BY-SA 4.0"], ["Meir Porush", "zaher abu elnaser", "CC BY-SA 4.0"], ["Moshe Rosenthal", "קובי כץ (Kobi Katz‎)", "CC BY-SA 3.0"], ["Eliakim Stark", "יצחק פלדמן", "CC BY-SA 3.0"], ["Yehuda Weisfish", "קובי כץ (Kobi Katz‎)", "CC BY-SA 3.0"], ["Yinon Azulai", "שלומי אמסלם", "CC BY-SA 4.0"], ["Michael Malchieli", "שרון גבאי", "CC BY-SA 4.0"], ["Yoav Ben-Tzur", "אבי אוחיון", "CC BY-SA 3.0"], ["Haim Biton", "שלומי אמסלם", "CC BY-SA 4.0"], ["Uriel Buso", "שלומי אמסלם", "CC BY-SA 4.0"], ["Yosef Taieb", "חיים צח", "CC BY-SA 4.0"], ["Bezalel Smotrich", "אבי אוחיון", "CC BY-SA 3.0"], ["Orit Strook", "מארק ניימן", "CC BY-SA 3.0"], ["Simcha Rothman", "שלומי אמסלם", "CC BY-SA 4.0"], ["Tzvika Mor", "אפרת מור", "CC BY-SA 4.0"], ["Itamar Eitam", "DGtal", "CC BY-SA 4.0"], ["Moshe Feiglin", "Ckaelmi", "CC BY-SA 4.0"]];
 const ALL = Object.entries(P).flatMap(([p,[,m]])=>m.map(n=>({n,p})));
 const PARTY = Object.fromEntries(ALL.map(x=>[x.n,x.p]));
@@ -358,11 +399,13 @@ const obj = o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const str = s=>typeof s==='string'?s.slice(0,40):null;
 // anyone can write to a public broker: keep only what the page can show safely
 const clean = d=>({name:String(d.name||'').slice(0,24),game:str(d.game),step:Number.isInteger(d.step)?d.step:-1,v:tv(d.v),
-  cur:d.cur&&Number.isInteger(d.cur.step)?{step:d.cur.step,v:tv(d.cur.v)}:null,picks:obj(d.picks),pv:obj(d.pv),best:str(d.best),worst:str(d.worst)});
+  cur:d.cur&&Number.isInteger(d.cur.step)?{step:d.cur.step,v:tv(d.cur.v)}:null,picks:obj(d.picks),pv:obj(d.pv),best:str(d.best)});
 const arr = a=>Array.isArray(a)?a:[];
-const okG = g=>g&&typeof g==='object'&&typeof g.id==='string'&&['lobby','rate','tie','final','done'].includes(g.phase)&&Number.isInteger(g.step)
+const okG = g=>g&&typeof g==='object'&&typeof g.id==='string'&&['lobby','rate','tie','final','vote','end'].includes(g.phase)&&Number.isInteger(g.step)
   &&arr(g.tiers).length===6&&g.tiers.every(Array.isArray)
-  &&[...arr(g.order),...g.tiers.flat(),...arr(g.fin?.sorted),...arr(g.fin?.rest),...(g.tie?[g.tie.n]:[])].every(n=>Object.hasOwn(HE,n));
+  &&[...arr(g.order),...g.tiers.flat(),...arr(g.fin?.sorted),...arr(g.fin?.rest),...(g.tie?[g.tie.n]:[])].every(n=>Object.hasOwn(HE,n))
+  &&(!g.res||arr(g.res).every(r=>Array.isArray(r)&&typeof r[0]==='string'&&Array.isArray(r[1])))
+  &&(!g.flash||(Array.isArray(g.flash.vx)&&Array.isArray(g.flash.vy)&&(g.flash.k==='tie'?tv(g.flash.x)!=null&&tv(g.flash.y)!=null&&Object.hasOwn(HE,g.flash.n):Object.hasOwn(HE,g.flash.x)&&Object.hasOwn(HE,g.flash.y))));
 const pub = (t,d)=>cl?.publish(base()+t,JSON.stringify(d),{qos:1,retain:true});
 function setG(g){if(!isHost)return;G=g;gLoaded=true;pub('g',G);olRender();hostTick()}
 function setMe(patch){
@@ -388,6 +431,7 @@ function connect(){
     if(k==='g'){
       if(!okG(d))return;
       if(gLoaded&&isHost&&d.host===me)return; // our own write coming back (maybe older than G)
+      if(!gLoaded)fxSeen=d.flash?d.id+'/'+d.flash.s:''; // don't replay an old result on reload
       G=d; gLoaded=true; isHost=d.host===me;
     }
     else if(k==='p'&&/^[a-z0-9]{4,12}$/.test(id||'')){
@@ -405,8 +449,22 @@ document.addEventListener('visibilitychange',()=>{ // phones drop the connection
 
 // ---- host logic ----
 function hostTick(){
-  if(!isHost||!G||G.decide||!['rate','tie','final'].includes(G.phase))return;
-  const ps=inG(); if(ps.length&&ps.every(([,p])=>p.step===G.step))resolve(ps);
+  if(!isHost||!G||G.decide)return;
+  const ps=inG();
+  if(G.phase==='vote'){if(ps.length<2||ps.every(([,p])=>p.best))endGame(ps);return}
+  if(['rate','tie','final'].includes(G.phase)&&ps.length&&ps.every(([,p])=>p.step===G.step))resolve(ps);
+}
+// the vote for the best list: [id, [ids who voted for it]], most votes first
+function endGame(ps){
+  const g=structuredClone(G), ids=new Set(ps.map(([id])=>id));
+  g.res=ps.map(([id])=>[id,ps.filter(([v,p])=>p.best===id&&v!==id&&ids.has(id)).map(([v])=>v)]).sort((a,b)=>b[1].length-a[1].length);
+  g.phase='end'; g.step++; setG(g);
+}
+const who=(ps,v)=>ps.filter(([,p])=>p.v===v).map(([id])=>id);
+// remembered in G so every screen shows who won the vote between the two, and who voted for whom
+function mkFlash(g,ps,w,byHost){
+  const T=g.phase==='tie', [x,y]=T?[g.tie.a,g.tie.b]:finPair(g), [vx,vy]=T?[x,y]:[1,0];
+  g.flash={s:g.step,k:T?'tie':'pair',n:T?g.tie.n:null,x,y,vx:who(ps,vx),vy:who(ps,vy),w,h:!!byHost};
 }
 function resolve(ps){
   const g=structuredClone(G), vs=ps.map(([,p])=>p.v);
@@ -418,10 +476,12 @@ function resolve(ps){
   if(g.phase==='tie'){
     const ca=vs.filter(v=>v===g.tie.a).length, cb=vs.filter(v=>v===g.tie.b).length;
     if(ca===cb){g.decide=true;return setG(g)}
+    mkFlash(g,ps,ca>cb?0:1);
     return setG(place(g,g.tie.n,ca>cb?g.tie.a:g.tie.b,`הצבעה ${Math.max(ca,cb)} מול ${Math.min(ca,cb)}`));
   }
   const cx=vs.filter(v=>v===1).length, cy=vs.length-cx;
   if(cx===cy){g.decide=true;return setG(g)}
+  mkFlash(g,ps,cx>cy?0:1);
   return setG(pairResult(g,cx>cy));
 }
 function place(g,n,t,why){
@@ -432,7 +492,7 @@ function place(g,n,t,why){
 }
 function nextFinal(g,t){
   while(t<g.tiers.length&&g.tiers[t].length<2)t++;
-  if(t>=g.tiers.length){g.phase='done';g.fin=null;return g}
+  if(t>=g.tiers.length){g.phase='vote';g.fin=null;return g}
   const items=g.tiers[t];
   g.phase='final'; g.fin={t,sorted:[items[0]],rest:items.slice(1),lo:0,hi:1};
   return g;
@@ -482,7 +542,7 @@ $('#olbody').addEventListener('click',e=>{
   if(a==='room'){if(!myName())return;olMsg='';PL={};G=null;room=Math.random().toString(36).slice(2,8);isHost=gLoaded=mLoaded=true;history.replaceState(null,'','?room='+room+(QS.get('pid')?'&pid='+QS.get('pid'):''));connect();newGame()}
   else if(a==='take'&&G&&!isHost&&!ON.has(G.host)){isHost=true;setG({...structuredClone(G),host:me})}
   else if(a==='new'&&isHost){
-    if(G&&!['lobby','done'].includes(G.phase)&&!olArmed){olArmed=true;return olRender()}
+    if(G&&!['lobby','end'].includes(G.phase)&&!olArmed){olArmed=true;return olRender()}
     olArmed=false; newGame();
   }
   else if(a==='join'){const n=myName();if(n){olMsg='';setMe(fresh_me(n))}}
@@ -493,9 +553,15 @@ $('#olbody').addEventListener('click',e=>{
   else if(a==='submit'&&M.cur?.step===step)setMe({step,v:M.cur.v,picks:{...M.picks,[G.order[G.idx]]:M.cur.v}});
   else if(a==='vote'&&G.phase==='final'){const [x,y]=finPair(G);setMe({step,v,pv:{...M.pv,[x+'|'+y]:v}})}
   else if(a==='vote')setMe({step,v});
-  else if(a==='decide'&&isHost){const g=structuredClone(G);setG(g.phase==='tie'?place(g,g.tie.n,v,'הכרעת המארח'):pairResult(g,v===1))}
+  else if(a==='decide'&&isHost){
+    const g=structuredClone(G), ps=inG().filter(([,p])=>p.step===G.step);
+    if(g.phase==='tie'){mkFlash(g,ps,v===g.tie.a?0:1,true);setG(place(g,g.tie.n,v,'הכרעת המארח'))}
+    else {mkFlash(g,ps,v===1?0:1,true);setG(pairResult(g,v===1))}
+  }
+  else if(a==='force'&&isHost&&G.phase==='vote')endGame(inG());
   else if(a==='force'&&isHost){const ps=inG().filter(([,p])=>p.step===G.step);if(ps.length)resolve(ps)}
-  else if(a==='best'||a==='worst')setMe({[a]:M[a]===b.dataset.id?null:b.dataset.id});
+  else if(a==='best'&&G.phase==='vote'&&b.dataset.id!==me)setMe({best:M.best===b.dataset.id?null:b.dataset.id});
+  else if(a==='replay')reveal(true);
   olRender();
 });
 
@@ -514,7 +580,7 @@ function olRender(){
   if(!room){$('#olbody').innerHTML=h+`<h3>משחק אונליין עם חברים</h3><p>פותחים חדר, שולחים לחברים את הקישור, וכל אחד משחק מהטלפון או מהמחשב. לא צריך חשבון. אם המארח/ת יוצא/ת באמצע, כל שחקן יכול לקחת את התפקיד.</p><button class="olb" data-a="room">פתיחת חדר חדש</button>`;return}
   if(!G){$('#olbody').innerHTML=h+(net==='on'?'<p class="olmsg">טוען את החדר… אם זה לוקח הרבה זמן, בדקו שהקישור נכון.</p>':'');return}
   const ps=inG(), sub=([,p])=>p.step===G.step, live=['rate','tie','final'].includes(G.phase);
-  const phaseTxt={lobby:'מחכים לשחקנים',rate:`חבר כנסת ${G.idx+1} מתוך ${G.order.length}`,tie:'הצבעת שובר שוויון',final:`מיון דרג ${G.fin?TL[G.fin.t]:''}`,done:'המשחק נגמר!'}[G.phase];
+  const phaseTxt={lobby:'מחכים לשחקנים',rate:`חבר כנסת ${G.idx+1} מתוך ${G.order.length}`,tie:'הצבעת שובר שוויון',final:`מיון דרג ${G.fin?TL[G.fin.t]:''}`,vote:'👑 הצבעה: הטבלה הכי טובה',end:'🏁 סוף המשחק'}[G.phase];
   h+=`<div class="olhead"><b>${esc(phaseTxt)}</b>
     ${joined?'<button class="olb2" data-a="leave">יציאה מהמשחק</button>':'<button class="olb" data-a="join">הצטרפות למשחק</button>'}
     ${isHost&&G.phase!=='lobby'?`<button class="${olArmed?'warn':'olb2'}" data-a="new">${olArmed?'בטוח? המשחק הנוכחי יימחק':'משחק חדש'}</button>`:''}</div>`;
@@ -525,7 +591,7 @@ function olRender(){
   const who=v=>ps.filter(([,p])=>shown(p)===v).map(([id])=>esc(nm(id))).join(', ');
   h+=`<div class="olps">${ps.map(([id,p])=>{const s=shown(p);
     const mark=G.phase==='rate'||G.phase==='tie'?chip(s):'';
-    return `<button class="olp${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">${esc(nm(id))}${id===me?' (את/ה)':''}${ON.has(id)?'':' 💤'}${mark}${live&&sub([id,p])?' ✓':''}</button>`}).join('')||'<span>עוד אין שחקנים</span>'}</div>`;
+    return `<button class="olp${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">${esc(nm(id))}${id===me?' (את/ה)':''}${ON.has(id)?'':' 💤'}${mark}${(live&&sub([id,p]))||(G.phase==='vote'&&p.best)?' ✓':''}</button>`}).join('')||'<span>עוד אין שחקנים</span>'}</div>`;
   if(G.phase==='lobby')h+=isHost?`<p>שלחו לחברים את הקישור למעלה. כשכולם בפנים:</p><button class="olb" data-a="start" ${ps.length?'':'disabled'}>התחלת המשחק (${ps.length} שחקנים)</button>`:'<p>מחכים שהמארח/ת יתחיל/ה…</p>';
   const opt=(i,a,on,dis)=>`<div class="olopt"><button class="oltb${on?' on':''}" style="background:${DEF[i][1]};color:${ink(DEF[i][1])}" data-a="${a}" data-v="${i}" ${dis?'disabled':''} aria-label="דרג ${TL[i]}">${TL[i]}</button><small class="olwho">${who(i)}</small></div>`;
   if(G.phase==='rate'){
@@ -548,22 +614,112 @@ function olRender(){
   }
   if(isHost&&live&&!G.decide&&ps.some(sub)&&!ps.every(sub))
     h+=`<p><button class="olb2" data-a="force">להמשיך בלי מי שעוד לא הגיש</button></p>`;
-  if(G.phase==='done'&&ps.length>1){
-    const tally=id=>ps.reduce((t,[,p])=>(t.b+=p.best===id,t.w+=p.worst===id,t),{b:0,w:0});
-    const top=k=>{const m=Math.max(...ps.map(([id])=>tally(id)[k]));return m?ps.filter(([id])=>tally(id)[k]===m).map(([id])=>esc(nm(id))).join(', ')+` (${m})`:'עוד אין קולות'};
-    h+=`<h3>מה הרשימה הכי טובה?</h3><p>פתחו את הרשימה של כל אחד, ובחרו את הכי טובה ואת הכי פחות טובה (לא את שלכם).</p>
-      <p>👍 הכי טובה: <b>${top('b')}</b><br>👎 הכי פחות טובה: <b>${top('w')}</b></p>
-      ${ps.map(([id])=>{const t=tally(id),mine=id===me;return `<div class="olrr"><b>${esc(nm(id))}${mine?' (את/ה)':''}</b>
-        <button class="olb2${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הרשימה</button>
-        ${joined&&!mine?`<button class="olb2${M.best===id?' on':''}" data-a="best" data-id="${esc(id)}">👍 הכי טובה</button><button class="olb2${M.worst===id?' on':''}" data-a="worst" data-id="${esc(id)}">👎 הכי פחות טובה</button>`:''}
-        <span>👍 ${t.b} · 👎 ${t.w}</span></div>`}).join('')}`;
+  if(G.phase==='vote'){
+    const n=ps.filter(([,p])=>p.best).length;
+    h+=`<h3>👑 למי הטבלה הכי טובה?</h3><p>פתחו את הטבלה של כל אחד ובחרו את הכי טובה (לא את שלכם). ההצבעה סודית עד ההכרזה. הצביעו ${n} מתוך ${ps.length}.</p>
+      ${ps.map(([id,p])=>{const mine=id===me;return `<div class="olrr"><b>${esc(nm(id))}${mine?' (את/ה)':''}${p.best?' ✓':''}</b>
+        <button class="olb2${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הטבלה</button>
+        ${joined&&!mine?`<button class="olb2${M.best===id?' on':''}" data-a="best" data-id="${esc(id)}">👑 זו הכי טובה</button>`:''}</div>`}).join('')}`;
+    if(isHost&&n&&n<ps.length)h+=`<p><button class="olb2" data-a="force">להכריז בלי מי שעוד לא הצביע</button></p>`;
+  }
+  if(G.phase==='end'){
+    const R=G.res||[], max=R[0]?.[1].length||0, win=R.filter(r=>max&&r[1].length===max);
+    h+=`<h3>🏁 סוף המשחק</h3>${win.length?`<p class="ollast">🏆 הטבלה הכי טובה: ${win.map(r=>esc(nm(r[0]))).join(' ו')} (${max} ${max===1?'קול':'קולות'})</p>`:''}
+      ${R.map(([id,v])=>`<div class="olrr"><b>${esc(nm(id))}</b><span>👑 ${v.length}</span><button class="olb2${id===viewId?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הטבלה</button></div>`).join('')}
+      <p><button class="olb2" data-a="replay">לצפות שוב בהכרזה 🎬</button></p>`;
   }
   // shared table + the selected player's own list
-  const w=PL[viewId]?.game===G.id?viewId:joined?me:null;
-  h+=`<div class="olgrid"><div><h3>${G.phase==='done'?'הרשימה המשותפת הסופית':'הטבלה המשותפת'}</h3>${olTiers(G.tiers)}</div>
-    ${G.phase==='lobby'||!w?'':`<div><h3>${G.phase==='done'?'הרשימה האמיתית של':'הטבלה של'} ${esc(nm(w))}${w===me?' (את/ה)':''}</h3>${olTiers(personal(PL[w]))}</div>`}</div>`;
+  const win1=G.phase==='end'&&G.res?.[0]?.[1].length?G.res[0][0]:null;
+  const w=PL[viewId]?.game===G.id?viewId:win1&&PL[win1]?win1:joined?me:null;
+  h+=`<div class="olgrid"><div><h3>${G.phase==='end'||G.phase==='vote'?'הרשימה המשותפת הסופית':'הטבלה המשותפת'}</h3>${olTiers(G.tiers)}</div>
+    ${G.phase==='lobby'||!w?'':`<div><h3>${G.phase==='end'||G.phase==='vote'?'הרשימה האמיתית של':'הטבלה של'} ${esc(nm(w))}${w===me?' (את/ה)':''}</h3>${olTiers(personal(PL[w]))}</div>`}</div>`;
   $('#olbody').innerHTML=h;
+  if(G.phase==='rate')preload(G.order.slice(G.idx+1,G.idx+4));
+  if(G.phase==='final'&&G.fin)preload([...G.fin.sorted,...G.fin.rest]);
+  fxShow();
+  if(G.phase==='end')reveal(false);
 }
+const pre=new Set();
+const preload=ns=>ns.forEach(n=>{const u=LG[n]||IMG[n];if(u&&!pre.has(u)){pre.add(u);new Image().src=u}});
+
+// ---- who won the vote between the two ----
+let fxSeen=null, fxT=0;
+function fxShow(){
+  const f=G?.flash; if(!f)return;
+  const key=G.id+'/'+f.s; if(key===fxSeen)return; fxSeen=key;
+  const side=i=>{const t=i?f.y:f.x, vs=i?f.vy:f.vx;
+    const body=f.k==='tie'?`<div class="fxtier" style="background:${DEF[t][1]};color:${ink(DEF[t][1])}">${TL[t]}</div>`:pickHTML(t);
+    return `<div class="fxc ${f.w===i?'win':'lose'}">${body}<div class="fxn">${vs.length}</div><span class="fxv">${vs.map(id=>esc(nm(id))).join(', ')||'אף אחד'}</span></div>`};
+  const wn=f.w?f.y:f.x;
+  $('#fx').innerHTML=`<div class="fxbox"><p class="fxh">${f.k==='tie'?'שובר שוויון: '+esc(HE[f.n]):'מי עדיף? התוצאות'}</p>${side(0)}<div class="fxvs">מול</div>${side(1)}
+    <p class="fxt">${f.h?'⚖ הכרעת המארח: ':'🏆 '}${f.k==='tie'?`${esc(HE[f.n])} נכנס/ה לדרג ${TL[wn]}`:`${esc(HE[wn])} ניצח/ה!`}</p></div>`;
+  $('#fx').hidden=false; clearTimeout(fxT); fxT=setTimeout(()=>$('#fx').hidden=true,3600);
+}
+$('#fx').onclick=()=>{$('#fx').hidden=true};
+
+// ---- the big announcement: who has the best list ----
+let rvOn=false, rvSkip=false, rvNext=null, AC=null;
+const rvWait=ms=>rvSkip?Promise.resolve():new Promise(r=>{const t=setTimeout(r,ms);rvNext=()=>{clearTimeout(t);r()}});
+const scene=html=>{$('#rvst').innerHTML=html};
+const audio=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();return AC}catch(e){return null}};
+function drumroll(ms){ // noise hits that speed up and get louder
+  const c=audio(); if(!c)return;
+  const n=Math.floor(c.sampleRate*ms/1000), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+  for(let i=0,ph=0;i<n;i++){ph+=(12+16*i/n)/c.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-(ph%1)*14)*(.15+.55*i/n)}
+  const s=c.createBufferSource(), f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1100;
+  s.buffer=buf; s.connect(f).connect(c.destination); s.start();
+}
+function fanfare(){
+  const c=audio(); if(!c)return;
+  [[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.4],[783.99,.4],[523.25,.4]].forEach(([fr,dt])=>{
+    const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+dt; o.type='triangle'; o.frequency.value=fr;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.03); g.gain.exponentialRampToValueAtTime(.001,t+1.8);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t+1.9);
+  });
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas'), x=cv.getContext('2d'), W=cv.width=innerWidth, H=cv.height=innerHeight, t0=performance.now();
+  cv.className='rvconf'; $('#rv').append(cv);
+  const ps=Array.from({length:170},()=>({x:Math.random()*W,y:-Math.random()*H*.6,vx:Math.random()*4-2,vy:2+Math.random()*4,a:Math.random()*6,c:`hsl(${Math.random()*360|0},90%,60%)`}));
+  (function f(t){x.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.a+=.12;x.fillStyle=p.c;x.fillRect(p.x,p.y,7,11*Math.abs(Math.sin(p.a)))}
+    if(t-t0<6000&&cv.isConnected)requestAnimationFrame(f);else cv.remove()})(t0);
+}
+async function reveal(again){
+  if(rvOn||!G||G.phase!=='end')return;
+  const key='kn26-rv-'+G.id+'-'+me;
+  if(!again&&localStorage.getItem(key))return; // seen it already on this device
+  try{localStorage.setItem(key,'1')}catch(e){}
+  rvOn=true; rvSkip=false; $('#fx').hidden=true;
+  const R=G.res||[], max=R[0]?.[1].length||0, win=R.filter(r=>max&&r[1].length===max), rest=R.filter(r=>!win.includes(r)).reverse();
+  const votes=R.reduce((s,r)=>s+r[1].length,0), k=n=>n===1?'קול אחד':n+' קולות', rank=r=>1+R.filter(o=>o[1].length>r[1].length).length;
+  const el=$('#rv'); el.className=''; el.hidden=false; $('#rvskip').hidden=false; $('#rvskip').focus();
+  scene(`<div class="rvl">הרגע שכולם חיכו לו…</div>`); await rvWait(2300);
+  scene(`<div class="rvl">מי בנה את הטבלה הכי טובה?</div><div class="rvs">${R.length} טבלאות · ${k(votes)}</div>`); await rvWait(3000);
+  if(rest.length){
+    scene(`<div class="rvs">סופרים את הקולות…</div><div id="rvlist"></div>`); await rvWait(1200);
+    for(const r of rest){
+      $('#rvlist').insertAdjacentHTML('beforeend',`<div class="rvrow"><em>#${rank(r)}</em><b>${esc(nm(r[0]))}</b><span class="rvbar"><i></i></span><span>${r[1].length}</span></div>`);
+      const bar=$('#rvlist').lastElementChild.querySelector('i'); requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=(R.length>1?r[1].length/(R.length-1)*100:0)+'%'}));
+      await rvWait(1500);
+    }
+    await rvWait(900);
+  }
+  if(!rvSkip)drumroll(3400);
+  scene(`<div class="rvdrum">${win.length>1?'והטבלאות הכי טובות הן של…':'והטבלה הכי טובה היא של…'}</div>`); await rvWait(3500);
+  if(win.length){
+    el.classList.add('won'); fanfare(); confetti();
+    const voters=win.flatMap(r=>r[1]).map(id=>esc(nm(id))).join(', ');
+    scene(`<div class="rvs">🏆 ${win.length>1?'תיקו בפסגה!':'המנצח/ת'}</div><div class="rvwin">${win.map(r=>esc(nm(r[0]))).join('<br>')}</div>
+      <div class="rvs">${k(max)}${voters?' · הצביעו: '+voters:''}</div>`);
+  } else scene(`<div class="rvl">אף אחד לא קיבל קולות 🤷</div>`);
+  $('#rvskip').hidden=true; rvSkip=false; await rvWait(1800);
+  $('#rvst').insertAdjacentHTML('beforeend',`<div class="rvbtns">${win.length?`<button class="olb" id="rvsee">לראות את הטבלה המנצחת</button>`:''}<button class="ghost" id="rvclose">סגירה</button></div>`);
+  const close=id=>{el.hidden=true;rvOn=false;el.querySelector('.rvconf')?.remove();if(id)viewId=id;olRender();if(id)$('.olgrid')?.scrollIntoView({behavior:'smooth'})};
+  $('#rvclose').onclick=()=>close(null); if($('#rvsee'))$('#rvsee').onclick=()=>close(win[0][0]); ($('#rvsee')||$('#rvclose')).focus();
+}
+$('#rvskip').onclick=()=>{rvSkip=true;rvNext?.()};
+
 
 $('#onl').onclick = ()=>{
   const on = document.body.classList.toggle('ol');

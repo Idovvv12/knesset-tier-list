@@ -115,6 +115,45 @@ h2 small{font-size:15px;font-weight:400;opacity:.7}
 .note{font-size:13px;opacity:.7;margin:10px 0 0}
 @media(min-width:601px){.ctl{flex-direction:row}}
 @media(max-width:600px){.tier{grid-template-columns:72px minmax(0,1fr) auto}.lab{font-size:17px}.card{font-size:14px}.ctl{gap:0}.ctl button{min-height:30px}.ctl input{height:26px}}
+
+/* result of a vote between two */
+#fx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000d;backdrop-filter:blur(3px);animation:fxin .25s;cursor:pointer}
+#fx[hidden],#rv[hidden]{display:none}
+.fxbox{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;width:min(560px,92vw);color:#fff;text-align:center}
+.fxh{grid-column:1/-1;margin:0;font-size:20px;font-weight:800;opacity:.85}
+.fxc{background:#1e293b;border:3px solid #475569;border-radius:14px;padding:8px;animation:fxup .4s both}
+.fxc img,.fxc .ini{width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;object-position:50% 20%;border-radius:9px;font-size:48px}
+.fxc>span{display:block;font-weight:800;font-size:17px;margin-top:4px}.fxc>small{display:block;font-size:12px;opacity:.7}
+.fxtier{aspect-ratio:3/4;display:grid;place-items:center;border-radius:9px;font-size:72px;font-weight:800}
+.fxn{font-size:36px;font-weight:800;line-height:1.1;margin-top:4px}
+.fxc .fxv{display:block;font-size:13px;opacity:.9;min-height:16px}
+.fxvs{font-size:22px;font-weight:800;color:#facc15}
+.fxc.win{animation:fxup .4s both,fxwin .6s 1s both}
+.fxc.lose{animation:fxup .4s both,fxlose .6s 1s both}
+.fxt{grid-column:1/-1;margin:0;font-size:clamp(20px,5vw,30px);font-weight:800;color:#facc15;animation:fxup .5s 1.2s both}
+@keyframes fxin{from{opacity:0}}
+@keyframes fxup{from{opacity:0;transform:translateY(24px) scale(.9)}}
+@keyframes fxwin{to{transform:scale(1.07);border-color:#facc15;box-shadow:0 0 40px #facc15aa}}
+@keyframes fxlose{to{opacity:.35;filter:grayscale(1);transform:scale(.92)}}
+/* the big announcement */
+#rv{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 40%,#1e1b4b,#000 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto;transition:background 1s}
+#rv.won{background:radial-gradient(circle at 50% 38%,#854d0e,#1c1917 55%,#000 80%)}
+#rvst{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative;z-index:1}
+#rvskip{position:fixed;top:12px;left:12px;z-index:2;background:#ffffff22;color:#fff;border:1px solid #ffffff44}
+.rvl{font-size:clamp(28px,7vw,60px);font-weight:800;animation:rvin 1s both}
+.rvs{font-size:clamp(16px,3.6vw,24px);opacity:.85;animation:rvin 1s .3s both}
+.rvrow{display:flex;align-items:center;gap:12px;width:min(520px,88vw);font-size:clamp(16px,3.6vw,22px);font-weight:700;animation:rvin .6s both}
+.rvrow em{font-style:normal;opacity:.6;min-width:2.2em}.rvrow b{min-width:5em;text-align:start}
+.rvbar{flex:1;height:14px;background:#ffffff22;border-radius:7px;overflow:hidden}
+.rvbar i{display:block;height:100%;width:0;background:#60a5fa;border-radius:7px;transition:width 1.2s ease-out}
+.rvdrum{font-size:clamp(28px,7vw,60px);font-weight:800;animation:rvpulse .45s infinite alternate}
+.rvwin{font-size:clamp(44px,12vw,110px);font-weight:800;line-height:1.1;color:#facc15;text-shadow:0 0 34px #facc15aa;animation:rvboom 1.2s both}
+.rvbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;animation:rvin .8s 1s both}
+.rvconf{position:fixed;inset:0;pointer-events:none;z-index:0}
+@keyframes rvin{from{opacity:0;transform:translateY(20px)}}
+@keyframes rvboom{0%{opacity:0;transform:scale(.2)}60%{opacity:1;transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes rvpulse{to{transform:scale(1.07);opacity:.55}}
+@media (prefers-reduced-motion:reduce){#fx *,#rv *,#fx,#rv{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -149,6 +188,8 @@ h2 small{font-size:15px;font-weight:400;opacity:.7}
   <p id="olnamebox" hidden><label for="olname">השם שלך:</label><input id="olname" maxlength="24" autocomplete="nickname"></p>
   <div id="olbody"></div>
 </section>
+<div id="fx" hidden role="status" aria-live="polite" title="לחיצה לסגירה"></div>
+<div id="rv" hidden role="dialog" aria-modal="true" aria-label="הכרזה על הטבלה הכי טובה" aria-live="polite"><button id="rvskip" class="ghost">דילוג ⏭</button><div id="rvst"></div></div>
 <dialog id="lb" aria-label="תמונה מוגדלת">
   <button class="lbx" id="lbx" aria-label="סגירה">✕</button>
   <figure><div id="lbpic"></div><figcaption><b id="lbn"></b><span id="lbp"></span><small id="lbc"></small></figcaption></figure>
@@ -176,8 +217,8 @@ const P = {
 const HE = {"Robert Downey Jr.": "רוברט דאוני ג'וניור", "Chris Evans": "כריס אוונס", "Chris Hemsworth": "כריס המסוורת'", "Anthony Mackie": "אנתוני מאקי", "Paul Rudd": "פול ראד", "Kathryn Newton": "קתרין ניוטון", "Danny Ramirez": "דני רמירס", "Simu Liu": "סימו ליו", "Hayley Atwell": "היילי אטוול", "Hailee Steinfeld": "היילי סטיינפלד", "Iman Vellani": "אימאן ולאני", "Tom Hiddleston": "טום הידלסטון", "Owen Wilson": "אוון וילסון", "Florence Pugh": "פלורנס פיו", "Sebastian Stan": "סבסטיאן סטן", "David Harbour": "דייוויד הארבור", "Wyatt Russell": "וויאט ראסל", "Hannah John-Kamen": "האנה ג'ון-קיימן", "Lewis Pullman": "לואיס פולמן", "Letitia Wright": "לטישה רייט", "Winston Duke": "וינסטון דיוק", "Tenoch Huerta": "טנוך הוארטה מחיה", "Mabel Cadena": "מאבל קדנה", "Pedro Pascal": "פדרו פסקל", "Vanessa Kirby": "ונסה קירבי", "Joseph Quinn": "ג'וזף קווין", "Ebon Moss-Bachrach": "אבון מוס-בכרך", "Patrick Stewart": "פטריק סטיוארט", "Ian McKellen": "איאן מקלן", "James Marsden": "ג'יימס מרסדן", "Kelsey Grammer": "קלסי גרמר", "Alan Cumming": "אלן קאמינג", "Rebecca Romijn": "רבקה רומיין", "Channing Tatum": "צ'אנינג טייטום", "Sandra Hüller": "סנדרה הילר"};
 const ROLE = {"Robert Downey Jr.": "ויקטור פון דום / דוקטור דום", "Chris Evans": "סטיב רוג'רס", "Chris Hemsworth": "ת'ור", "Anthony Mackie": "סם וילסון / קפטן אמריקה", "Paul Rudd": "סקוט לאנג / אנט-מן", "Kathryn Newton": "קסי לאנג", "Danny Ramirez": "חואקין טורס / הבז", "Simu Liu": "שאנג-צ'י", "Hayley Atwell": "פגי קרטר", "Hailee Steinfeld": "קייט בישופ", "Iman Vellani": "קמאלה חאן / מיז מארוול", "Tom Hiddleston": "לוקי", "Owen Wilson": "מוביוס", "Florence Pugh": "ילנה בלובה", "Sebastian Stan": "באקי בארנס / חייל החורף", "David Harbour": "אלכסיי שוסטקוב / השומר האדום", "Wyatt Russell": "ג'ון ווקר / הסוכן האמריקאי", "Hannah John-Kamen": "אווה סטאר / גוסט", "Lewis Pullman": "בוב ריינולדס / סנטרי", "Letitia Wright": "שורי / הפנתר השחור", "Winston Duke": "מ'באקו", "Tenoch Huerta": "נמור", "Mabel Cadena": "נמורה", "Pedro Pascal": "ריד ריצ'רדס / מיסטר פנטסטיק", "Vanessa Kirby": "סו סטורם / האישה הבלתי נראית", "Joseph Quinn": "ג'וני סטורם / הלפיד האנושי", "Ebon Moss-Bachrach": "בן גרים / הדבר", "Patrick Stewart": "צ'ארלס קסבייר / פרופסור X", "Ian McKellen": "אריק לנשר / מגנטו", "James Marsden": "סקוט סאמרס / סייקלופס", "Kelsey Grammer": "הנק מקוי / ביסט", "Alan Cumming": "קורט וגנר / נייטקרולר", "Rebecca Romijn": "רייבן דרקהולם / מיסטיק", "Channing Tatum": "רמי לבו / גמביט", "Sandra Hüller": "תפקיד שעוד לא נחשף"};
 const PH = {"Doom": "הנבל", "Avengers": "הנוקמים ובני בריתם", "Loki": "לוקי וה-TVA", "New Avengers": "הנוקמים החדשים", "Wakanda": "וואקנדה וטלוקאן", "Fantastic Four": "ארבעת המופלאים", "X-Men": "אקס-מן", "Other": "תפקיד סודי"};
-const IMG = {"Robert Downey Jr.": "av-img/robert-downey-jr.jpg", "Chris Evans": "av-img/chris-evans.jpg", "Chris Hemsworth": "av-img/chris-hemsworth.jpg", "Anthony Mackie": "av-img/anthony-mackie.jpg", "Paul Rudd": "av-img/paul-rudd.jpg", "Kathryn Newton": "av-img/kathryn-newton.jpg", "Danny Ramirez": "av-img/danny-ramirez.jpg", "Simu Liu": "av-img/simu-liu.jpg", "Hayley Atwell": "av-img/hayley-atwell.jpg", "Hailee Steinfeld": "av-img/hailee-steinfeld.jpg", "Iman Vellani": "av-img/iman-vellani.jpg", "Tom Hiddleston": "av-img/tom-hiddleston.jpg", "Owen Wilson": "av-img/owen-wilson.jpg", "Florence Pugh": "av-img/florence-pugh.jpg", "Sebastian Stan": "av-img/sebastian-stan.jpg", "David Harbour": "av-img/david-harbour.jpg", "Wyatt Russell": "av-img/wyatt-russell.jpg", "Hannah John-Kamen": "av-img/hannah-john-kamen.jpg", "Lewis Pullman": "av-img/lewis-pullman.jpg", "Letitia Wright": "av-img/letitia-wright.jpg", "Winston Duke": "av-img/winston-duke.jpg", "Tenoch Huerta": "av-img/tenoch-huerta.jpg", "Mabel Cadena": "av-img/mabel-cadena.jpg", "Pedro Pascal": "av-img/pedro-pascal.jpg", "Vanessa Kirby": "av-img/vanessa-kirby.jpg", "Joseph Quinn": "av-img/joseph-quinn.jpg", "Ebon Moss-Bachrach": "av-img/ebon-moss-bachrach.jpg", "Patrick Stewart": "av-img/patrick-stewart.jpg", "Ian McKellen": "av-img/ian-mckellen.jpg", "James Marsden": "av-img/james-marsden.jpg", "Kelsey Grammer": "av-img/kelsey-grammer.jpg", "Alan Cumming": "av-img/alan-cumming.jpg", "Rebecca Romijn": "av-img/rebecca-romijn.jpg", "Channing Tatum": "av-img/channing-tatum.jpg", "Sandra Hüller": "av-img/sandra-huller.jpg"};
-const LG = {"Robert Downey Jr.": "av-img/lg/robert-downey-jr.jpg", "Chris Evans": "av-img/lg/chris-evans.jpg", "Chris Hemsworth": "av-img/lg/chris-hemsworth.jpg", "Anthony Mackie": "av-img/lg/anthony-mackie.jpg", "Paul Rudd": "av-img/lg/paul-rudd.jpg", "Kathryn Newton": "av-img/lg/kathryn-newton.jpg", "Danny Ramirez": "av-img/lg/danny-ramirez.jpg", "Simu Liu": "av-img/lg/simu-liu.jpg", "Hayley Atwell": "av-img/lg/hayley-atwell.jpg", "Hailee Steinfeld": "av-img/lg/hailee-steinfeld.jpg", "Iman Vellani": "av-img/lg/iman-vellani.jpg", "Tom Hiddleston": "av-img/lg/tom-hiddleston.jpg", "Owen Wilson": "av-img/lg/owen-wilson.jpg", "Florence Pugh": "av-img/lg/florence-pugh.jpg", "Sebastian Stan": "av-img/lg/sebastian-stan.jpg", "David Harbour": "av-img/lg/david-harbour.jpg", "Wyatt Russell": "av-img/lg/wyatt-russell.jpg", "Hannah John-Kamen": "av-img/lg/hannah-john-kamen.jpg", "Lewis Pullman": "av-img/lg/lewis-pullman.jpg", "Letitia Wright": "av-img/lg/letitia-wright.jpg", "Winston Duke": "av-img/lg/winston-duke.jpg", "Tenoch Huerta": "av-img/lg/tenoch-huerta.jpg", "Mabel Cadena": "av-img/lg/mabel-cadena.jpg", "Pedro Pascal": "av-img/lg/pedro-pascal.jpg", "Vanessa Kirby": "av-img/lg/vanessa-kirby.jpg", "Joseph Quinn": "av-img/lg/joseph-quinn.jpg", "Ebon Moss-Bachrach": "av-img/lg/ebon-moss-bachrach.jpg", "Patrick Stewart": "av-img/lg/patrick-stewart.jpg", "Ian McKellen": "av-img/lg/ian-mckellen.jpg", "James Marsden": "av-img/lg/james-marsden.jpg", "Kelsey Grammer": "av-img/lg/kelsey-grammer.jpg", "Alan Cumming": "av-img/lg/alan-cumming.jpg", "Rebecca Romijn": "av-img/lg/rebecca-romijn.jpg", "Channing Tatum": "av-img/lg/channing-tatum.jpg", "Sandra Hüller": "av-img/lg/sandra-huller.jpg"};
+const IMG = {"Robert Downey Jr.": "av-img/robert-downey-jr.webp", "Chris Evans": "av-img/chris-evans.webp", "Chris Hemsworth": "av-img/chris-hemsworth.webp", "Anthony Mackie": "av-img/anthony-mackie.webp", "Paul Rudd": "av-img/paul-rudd.webp", "Kathryn Newton": "av-img/kathryn-newton.webp", "Danny Ramirez": "av-img/danny-ramirez.webp", "Simu Liu": "av-img/simu-liu.webp", "Hayley Atwell": "av-img/hayley-atwell.webp", "Hailee Steinfeld": "av-img/hailee-steinfeld.webp", "Iman Vellani": "av-img/iman-vellani.webp", "Tom Hiddleston": "av-img/tom-hiddleston.webp", "Owen Wilson": "av-img/owen-wilson.webp", "Florence Pugh": "av-img/florence-pugh.webp", "Sebastian Stan": "av-img/sebastian-stan.webp", "David Harbour": "av-img/david-harbour.webp", "Wyatt Russell": "av-img/wyatt-russell.webp", "Hannah John-Kamen": "av-img/hannah-john-kamen.webp", "Lewis Pullman": "av-img/lewis-pullman.webp", "Letitia Wright": "av-img/letitia-wright.webp", "Winston Duke": "av-img/winston-duke.webp", "Tenoch Huerta": "av-img/tenoch-huerta.webp", "Mabel Cadena": "av-img/mabel-cadena.webp", "Pedro Pascal": "av-img/pedro-pascal.webp", "Vanessa Kirby": "av-img/vanessa-kirby.webp", "Joseph Quinn": "av-img/joseph-quinn.webp", "Ebon Moss-Bachrach": "av-img/ebon-moss-bachrach.webp", "Patrick Stewart": "av-img/patrick-stewart.webp", "Ian McKellen": "av-img/ian-mckellen.webp", "James Marsden": "av-img/james-marsden.webp", "Kelsey Grammer": "av-img/kelsey-grammer.webp", "Alan Cumming": "av-img/alan-cumming.webp", "Rebecca Romijn": "av-img/rebecca-romijn.webp", "Channing Tatum": "av-img/channing-tatum.webp", "Sandra Hüller": "av-img/sandra-huller.webp"};
+const LG = {"Robert Downey Jr.": "av-img/lg/robert-downey-jr.webp", "Chris Evans": "av-img/lg/chris-evans.webp", "Chris Hemsworth": "av-img/lg/chris-hemsworth.webp", "Anthony Mackie": "av-img/lg/anthony-mackie.webp", "Paul Rudd": "av-img/lg/paul-rudd.webp", "Kathryn Newton": "av-img/lg/kathryn-newton.webp", "Danny Ramirez": "av-img/lg/danny-ramirez.webp", "Simu Liu": "av-img/lg/simu-liu.webp", "Hayley Atwell": "av-img/lg/hayley-atwell.webp", "Hailee Steinfeld": "av-img/lg/hailee-steinfeld.webp", "Iman Vellani": "av-img/lg/iman-vellani.webp", "Tom Hiddleston": "av-img/lg/tom-hiddleston.webp", "Owen Wilson": "av-img/lg/owen-wilson.webp", "Florence Pugh": "av-img/lg/florence-pugh.webp", "Sebastian Stan": "av-img/lg/sebastian-stan.webp", "David Harbour": "av-img/lg/david-harbour.webp", "Wyatt Russell": "av-img/lg/wyatt-russell.webp", "Hannah John-Kamen": "av-img/lg/hannah-john-kamen.webp", "Lewis Pullman": "av-img/lg/lewis-pullman.webp", "Letitia Wright": "av-img/lg/letitia-wright.webp", "Winston Duke": "av-img/lg/winston-duke.webp", "Tenoch Huerta": "av-img/lg/tenoch-huerta.webp", "Mabel Cadena": "av-img/lg/mabel-cadena.webp", "Pedro Pascal": "av-img/lg/pedro-pascal.webp", "Vanessa Kirby": "av-img/lg/vanessa-kirby.webp", "Joseph Quinn": "av-img/lg/joseph-quinn.webp", "Ebon Moss-Bachrach": "av-img/lg/ebon-moss-bachrach.webp", "Patrick Stewart": "av-img/lg/patrick-stewart.webp", "Ian McKellen": "av-img/lg/ian-mckellen.webp", "James Marsden": "av-img/lg/james-marsden.webp", "Kelsey Grammer": "av-img/lg/kelsey-grammer.webp", "Alan Cumming": "av-img/lg/alan-cumming.webp", "Rebecca Romijn": "av-img/lg/rebecca-romijn.webp", "Channing Tatum": "av-img/lg/channing-tatum.webp", "Sandra Hüller": "av-img/lg/sandra-huller.webp"};
 const CR = [["Robert Downey Jr.", "PhilipRomano", "CC BY-SA 4.0"], ["Chris Evans", "Sara Komatsu", "CC BY-SA 4.0"], ["Chris Hemsworth", "Kevin Paul", "CC BY 4.0"], ["Anthony Mackie", "Quejaytee", "CC BY 4.0"], ["Paul Rudd", "Bryan Berlin", "CC BY-SA 4.0"], ["Kathryn Newton", "4DX", "CC BY 3.0"], ["Danny Ramirez", "SWinxy", "CC BY 4.0"], ["Simu Liu", "Gage Skidmore", "CC BY-SA 3.0"], ["Hayley Atwell", "Harald Krichel", "CC BY-SA 4.0"], ["Hailee Steinfeld", "Gage Skidmore", "CC BY-SA 3.0"], ["Iman Vellani", "VOA Urdu", "Public domain"], ["Tom Hiddleston", "Kevin Payravi", "CC BY-SA 4.0"], ["Owen Wilson", "PhilipRomano", "CC BY-SA 4.0"], ["Florence Pugh", "Marlene Landu", "CC BY-SA 4.0"], ["Sebastian Stan", "Harald Krichel", "CC BY-SA 4.0"], ["David Harbour", "PelucheEn ElEstuche", "CC BY 3.0"], ["Wyatt Russell", "JaceMerlyn", "CC BY-SA 4.0"], ["Hannah John-Kamen", "joyparris", "CC BY 3.0"], ["Lewis Pullman", "Kevin Paul", "CC BY 4.0"], ["Letitia Wright", "Duk3L1xon", "CC BY-SA 4.0"], ["Winston Duke", "Zach Catanzareti Photo", "CC BY 2.0"], ["Tenoch Huerta", "Kevin Payravi", "CC BY-SA 4.0"], ["Mabel Cadena", "Ricardogarcia10", "CC0"], ["Pedro Pascal", "Bryan Berlin", "CC BY-SA 4.0"], ["Vanessa Kirby", "Jay Dixit", "CC BY-SA 4.0"], ["Joseph Quinn", "Gage Skidmore", "CC BY-SA 3.0"], ["Ebon Moss-Bachrach", "Amy Hecht", "CC BY-SA 4.0"], ["Patrick Stewart", "Kingkongphoto & www.celebrity-photos.com from Laurel  Maryland, USA", "CC BY-SA 2.0"], ["Ian McKellen", "Gage Skidmore", "CC BY-SA 2.0"], ["James Marsden", "Gage Skidmore", "CC BY-SA 3.0"], ["Kelsey Grammer", "Exchanges Photos", "CC0"], ["Alan Cumming", "Scottish Government", "CC BY 2.0"], ["Rebecca Romijn", "Gage Skidmore", "CC BY-SA 3.0"], ["Channing Tatum", "Harald Krichel", "CC BY-SA 4.0"], ["Sandra Hüller", "Raph_PH", "CC BY 2.0"]];
 const ALL = Object.entries(P).flatMap(([p,[,m]])=>m.map(n=>({n,p})));
 const PARTY = Object.fromEntries(ALL.map(x=>[x.n,x.p]));
@@ -355,11 +396,13 @@ const obj = o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
 const str = s=>typeof s==='string'?s.slice(0,40):null;
 // anyone can write to a public broker: keep only what the page can show safely
 const clean = d=>({name:String(d.name||'').slice(0,24),game:str(d.game),step:Number.isInteger(d.step)?d.step:-1,v:tv(d.v),
-  cur:d.cur&&Number.isInteger(d.cur.step)?{step:d.cur.step,v:tv(d.cur.v)}:null,picks:obj(d.picks),pv:obj(d.pv),best:str(d.best),worst:str(d.worst)});
+  cur:d.cur&&Number.isInteger(d.cur.step)?{step:d.cur.step,v:tv(d.cur.v)}:null,picks:obj(d.picks),pv:obj(d.pv),best:str(d.best)});
 const arr = a=>Array.isArray(a)?a:[];
-const okG = g=>g&&typeof g==='object'&&typeof g.id==='string'&&['lobby','rate','tie','final','done'].includes(g.phase)&&Number.isInteger(g.step)
+const okG = g=>g&&typeof g==='object'&&typeof g.id==='string'&&['lobby','rate','tie','final','vote','end'].includes(g.phase)&&Number.isInteger(g.step)
   &&arr(g.tiers).length===6&&g.tiers.every(Array.isArray)
-  &&[...arr(g.order),...g.tiers.flat(),...arr(g.fin?.sorted),...arr(g.fin?.rest),...(g.tie?[g.tie.n]:[])].every(n=>Object.hasOwn(HE,n));
+  &&[...arr(g.order),...g.tiers.flat(),...arr(g.fin?.sorted),...arr(g.fin?.rest),...(g.tie?[g.tie.n]:[])].every(n=>Object.hasOwn(HE,n))
+  &&(!g.res||arr(g.res).every(r=>Array.isArray(r)&&typeof r[0]==='string'&&Array.isArray(r[1])))
+  &&(!g.flash||(Array.isArray(g.flash.vx)&&Array.isArray(g.flash.vy)&&(g.flash.k==='tie'?tv(g.flash.x)!=null&&tv(g.flash.y)!=null&&Object.hasOwn(HE,g.flash.n):Object.hasOwn(HE,g.flash.x)&&Object.hasOwn(HE,g.flash.y))));
 const pub = (t,d)=>cl?.publish(base()+t,JSON.stringify(d),{qos:1,retain:true});
 function setG(g){if(!isHost)return;G=g;gLoaded=true;pub('g',G);olRender();hostTick()}
 function setMe(patch){
@@ -385,6 +428,7 @@ function connect(){
     if(k==='g'){
       if(!okG(d))return;
       if(gLoaded&&isHost&&d.host===me)return; // our own write coming back (maybe older than G)
+      if(!gLoaded)fxSeen=d.flash?d.id+'/'+d.flash.s:''; // don't replay an old result on reload
       G=d; gLoaded=true; isHost=d.host===me;
     }
     else if(k==='p'&&/^[a-z0-9]{4,12}$/.test(id||'')){
@@ -402,8 +446,22 @@ document.addEventListener('visibilitychange',()=>{ // phones drop the connection
 
 // ---- host logic ----
 function hostTick(){
-  if(!isHost||!G||G.decide||!['rate','tie','final'].includes(G.phase))return;
-  const ps=inG(); if(ps.length&&ps.every(([,p])=>p.step===G.step))resolve(ps);
+  if(!isHost||!G||G.decide)return;
+  const ps=inG();
+  if(G.phase==='vote'){if(ps.length<2||ps.every(([,p])=>p.best))endGame(ps);return}
+  if(['rate','tie','final'].includes(G.phase)&&ps.length&&ps.every(([,p])=>p.step===G.step))resolve(ps);
+}
+// the vote for the best list: [id, [ids who voted for it]], most votes first
+function endGame(ps){
+  const g=structuredClone(G), ids=new Set(ps.map(([id])=>id));
+  g.res=ps.map(([id])=>[id,ps.filter(([v,p])=>p.best===id&&v!==id&&ids.has(id)).map(([v])=>v)]).sort((a,b)=>b[1].length-a[1].length);
+  g.phase='end'; g.step++; setG(g);
+}
+const who=(ps,v)=>ps.filter(([,p])=>p.v===v).map(([id])=>id);
+// remembered in G so every screen shows who won the vote between the two, and who voted for whom
+function mkFlash(g,ps,w,byHost){
+  const T=g.phase==='tie', [x,y]=T?[g.tie.a,g.tie.b]:finPair(g), [vx,vy]=T?[x,y]:[1,0];
+  g.flash={s:g.step,k:T?'tie':'pair',n:T?g.tie.n:null,x,y,vx:who(ps,vx),vy:who(ps,vy),w,h:!!byHost};
 }
 function resolve(ps){
   const g=structuredClone(G), vs=ps.map(([,p])=>p.v);
@@ -415,10 +473,12 @@ function resolve(ps){
   if(g.phase==='tie'){
     const ca=vs.filter(v=>v===g.tie.a).length, cb=vs.filter(v=>v===g.tie.b).length;
     if(ca===cb){g.decide=true;return setG(g)}
+    mkFlash(g,ps,ca>cb?0:1);
     return setG(place(g,g.tie.n,ca>cb?g.tie.a:g.tie.b,`הצבעה ${Math.max(ca,cb)} מול ${Math.min(ca,cb)}`));
   }
   const cx=vs.filter(v=>v===1).length, cy=vs.length-cx;
   if(cx===cy){g.decide=true;return setG(g)}
+  mkFlash(g,ps,cx>cy?0:1);
   return setG(pairResult(g,cx>cy));
 }
 function place(g,n,t,why){
@@ -429,7 +489,7 @@ function place(g,n,t,why){
 }
 function nextFinal(g,t){
   while(t<g.tiers.length&&g.tiers[t].length<2)t++;
-  if(t>=g.tiers.length){g.phase='done';g.fin=null;return g}
+  if(t>=g.tiers.length){g.phase='vote';g.fin=null;return g}
   const items=g.tiers[t];
   g.phase='final'; g.fin={t,sorted:[items[0]],rest:items.slice(1),lo:0,hi:1};
   return g;
@@ -479,7 +539,7 @@ $('#olbody').addEventListener('click',e=>{
   if(a==='room'){if(!myName())return;olMsg='';PL={};G=null;room=Math.random().toString(36).slice(2,8);isHost=gLoaded=mLoaded=true;history.replaceState(null,'','?room='+room+(QS.get('pid')?'&pid='+QS.get('pid'):''));connect();newGame()}
   else if(a==='take'&&G&&!isHost&&!ON.has(G.host)){isHost=true;setG({...structuredClone(G),host:me})}
   else if(a==='new'&&isHost){
-    if(G&&!['lobby','done'].includes(G.phase)&&!olArmed){olArmed=true;return olRender()}
+    if(G&&!['lobby','end'].includes(G.phase)&&!olArmed){olArmed=true;return olRender()}
     olArmed=false; newGame();
   }
   else if(a==='join'){const n=myName();if(n){olMsg='';setMe(fresh_me(n))}}
@@ -490,9 +550,15 @@ $('#olbody').addEventListener('click',e=>{
   else if(a==='submit'&&M.cur?.step===step)setMe({step,v:M.cur.v,picks:{...M.picks,[G.order[G.idx]]:M.cur.v}});
   else if(a==='vote'&&G.phase==='final'){const [x,y]=finPair(G);setMe({step,v,pv:{...M.pv,[x+'|'+y]:v}})}
   else if(a==='vote')setMe({step,v});
-  else if(a==='decide'&&isHost){const g=structuredClone(G);setG(g.phase==='tie'?place(g,g.tie.n,v,'הכרעת המארח'):pairResult(g,v===1))}
+  else if(a==='decide'&&isHost){
+    const g=structuredClone(G), ps=inG().filter(([,p])=>p.step===G.step);
+    if(g.phase==='tie'){mkFlash(g,ps,v===g.tie.a?0:1,true);setG(place(g,g.tie.n,v,'הכרעת המארח'))}
+    else {mkFlash(g,ps,v===1?0:1,true);setG(pairResult(g,v===1))}
+  }
+  else if(a==='force'&&isHost&&G.phase==='vote')endGame(inG());
   else if(a==='force'&&isHost){const ps=inG().filter(([,p])=>p.step===G.step);if(ps.length)resolve(ps)}
-  else if(a==='best'||a==='worst')setMe({[a]:M[a]===b.dataset.id?null:b.dataset.id});
+  else if(a==='best'&&G.phase==='vote'&&b.dataset.id!==me)setMe({best:M.best===b.dataset.id?null:b.dataset.id});
+  else if(a==='replay')reveal(true);
   olRender();
 });
 
@@ -511,7 +577,7 @@ function olRender(){
   if(!room){$('#olbody').innerHTML=h+`<h3>משחק אונליין עם חברים</h3><p>פותחים חדר, שולחים לחברים את הקישור, וכל אחד משחק מהטלפון או מהמחשב. לא צריך חשבון. אם המארח/ת יוצא/ת באמצע, כל שחקן יכול לקחת את התפקיד.</p><button class="olb" data-a="room">פתיחת חדר חדש</button>`;return}
   if(!G){$('#olbody').innerHTML=h+(net==='on'?'<p class="olmsg">טוען את החדר… אם זה לוקח הרבה זמן, בדקו שהקישור נכון.</p>':'');return}
   const ps=inG(), sub=([,p])=>p.step===G.step, live=['rate','tie','final'].includes(G.phase);
-  const phaseTxt={lobby:'מחכים לשחקנים',rate:`שחקן ${G.idx+1} מתוך ${G.order.length}`,tie:'הצבעת שובר שוויון',final:`מיון דרג ${G.fin?TL[G.fin.t]:''}`,done:'המשחק נגמר!'}[G.phase];
+  const phaseTxt={lobby:'מחכים לשחקנים',rate:`שחקן ${G.idx+1} מתוך ${G.order.length}`,tie:'הצבעת שובר שוויון',final:`מיון דרג ${G.fin?TL[G.fin.t]:''}`,vote:'👑 הצבעה: הטבלה הכי טובה',end:'🏁 סוף המשחק'}[G.phase];
   h+=`<div class="olhead"><b>${esc(phaseTxt)}</b>
     ${joined?'<button class="olb2" data-a="leave">יציאה מהמשחק</button>':'<button class="olb" data-a="join">הצטרפות למשחק</button>'}
     ${isHost&&G.phase!=='lobby'?`<button class="${olArmed?'warn':'olb2'}" data-a="new">${olArmed?'בטוח? המשחק הנוכחי יימחק':'משחק חדש'}</button>`:''}</div>`;
@@ -522,7 +588,7 @@ function olRender(){
   const who=v=>ps.filter(([,p])=>shown(p)===v).map(([id])=>esc(nm(id))).join(', ');
   h+=`<div class="olps">${ps.map(([id,p])=>{const s=shown(p);
     const mark=G.phase==='rate'||G.phase==='tie'?chip(s):'';
-    return `<button class="olp${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">${esc(nm(id))}${id===me?' (את/ה)':''}${ON.has(id)?'':' 💤'}${mark}${live&&sub([id,p])?' ✓':''}</button>`}).join('')||'<span>עוד אין שחקנים</span>'}</div>`;
+    return `<button class="olp${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">${esc(nm(id))}${id===me?' (את/ה)':''}${ON.has(id)?'':' 💤'}${mark}${(live&&sub([id,p]))||(G.phase==='vote'&&p.best)?' ✓':''}</button>`}).join('')||'<span>עוד אין שחקנים</span>'}</div>`;
   if(G.phase==='lobby')h+=isHost?`<p>שלחו לחברים את הקישור למעלה. כשכולם בפנים:</p><button class="olb" data-a="start" ${ps.length?'':'disabled'}>התחלת המשחק (${ps.length} שחקנים)</button>`:'<p>מחכים שהמארח/ת יתחיל/ה…</p>';
   const opt=(i,a,on,dis)=>`<div class="olopt"><button class="oltb${on?' on':''}" style="background:${DEF[i][1]};color:${ink(DEF[i][1])}" data-a="${a}" data-v="${i}" ${dis?'disabled':''} aria-label="דרג ${TL[i]}">${TL[i]}</button><small class="olwho">${who(i)}</small></div>`;
   if(G.phase==='rate'){
@@ -545,22 +611,112 @@ function olRender(){
   }
   if(isHost&&live&&!G.decide&&ps.some(sub)&&!ps.every(sub))
     h+=`<p><button class="olb2" data-a="force">להמשיך בלי מי שעוד לא הגיש</button></p>`;
-  if(G.phase==='done'&&ps.length>1){
-    const tally=id=>ps.reduce((t,[,p])=>(t.b+=p.best===id,t.w+=p.worst===id,t),{b:0,w:0});
-    const top=k=>{const m=Math.max(...ps.map(([id])=>tally(id)[k]));return m?ps.filter(([id])=>tally(id)[k]===m).map(([id])=>esc(nm(id))).join(', ')+` (${m})`:'עוד אין קולות'};
-    h+=`<h3>מה הרשימה הכי טובה?</h3><p>פתחו את הרשימה של כל אחד, ובחרו את הכי טובה ואת הכי פחות טובה (לא את שלכם).</p>
-      <p>👍 הכי טובה: <b>${top('b')}</b><br>👎 הכי פחות טובה: <b>${top('w')}</b></p>
-      ${ps.map(([id])=>{const t=tally(id),mine=id===me;return `<div class="olrr"><b>${esc(nm(id))}${mine?' (את/ה)':''}</b>
-        <button class="olb2${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הרשימה</button>
-        ${joined&&!mine?`<button class="olb2${M.best===id?' on':''}" data-a="best" data-id="${esc(id)}">👍 הכי טובה</button><button class="olb2${M.worst===id?' on':''}" data-a="worst" data-id="${esc(id)}">👎 הכי פחות טובה</button>`:''}
-        <span>👍 ${t.b} · 👎 ${t.w}</span></div>`}).join('')}`;
+  if(G.phase==='vote'){
+    const n=ps.filter(([,p])=>p.best).length;
+    h+=`<h3>👑 למי הטבלה הכי טובה?</h3><p>פתחו את הטבלה של כל אחד ובחרו את הכי טובה (לא את שלכם). ההצבעה סודית עד ההכרזה. הצביעו ${n} מתוך ${ps.length}.</p>
+      ${ps.map(([id,p])=>{const mine=id===me;return `<div class="olrr"><b>${esc(nm(id))}${mine?' (את/ה)':''}${p.best?' ✓':''}</b>
+        <button class="olb2${id===(viewId||me)?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הטבלה</button>
+        ${joined&&!mine?`<button class="olb2${M.best===id?' on':''}" data-a="best" data-id="${esc(id)}">👑 זו הכי טובה</button>`:''}</div>`}).join('')}`;
+    if(isHost&&n&&n<ps.length)h+=`<p><button class="olb2" data-a="force">להכריז בלי מי שעוד לא הצביע</button></p>`;
+  }
+  if(G.phase==='end'){
+    const R=G.res||[], max=R[0]?.[1].length||0, win=R.filter(r=>max&&r[1].length===max);
+    h+=`<h3>🏁 סוף המשחק</h3>${win.length?`<p class="ollast">🏆 הטבלה הכי טובה: ${win.map(r=>esc(nm(r[0]))).join(' ו')} (${max} ${max===1?'קול':'קולות'})</p>`:''}
+      ${R.map(([id,v])=>`<div class="olrr"><b>${esc(nm(id))}</b><span>👑 ${v.length}</span><button class="olb2${id===viewId?' on':''}" data-a="view" data-id="${esc(id)}">לראות את הטבלה</button></div>`).join('')}
+      <p><button class="olb2" data-a="replay">לצפות שוב בהכרזה 🎬</button></p>`;
   }
   // shared table + the selected player's own list
-  const w=PL[viewId]?.game===G.id?viewId:joined?me:null;
-  h+=`<div class="olgrid"><div><h3>${G.phase==='done'?'הרשימה המשותפת הסופית':'הטבלה המשותפת'}</h3>${olTiers(G.tiers)}</div>
-    ${G.phase==='lobby'||!w?'':`<div><h3>${G.phase==='done'?'הרשימה האמיתית של':'הטבלה של'} ${esc(nm(w))}${w===me?' (את/ה)':''}</h3>${olTiers(personal(PL[w]))}</div>`}</div>`;
+  const win1=G.phase==='end'&&G.res?.[0]?.[1].length?G.res[0][0]:null;
+  const w=PL[viewId]?.game===G.id?viewId:win1&&PL[win1]?win1:joined?me:null;
+  h+=`<div class="olgrid"><div><h3>${G.phase==='end'||G.phase==='vote'?'הרשימה המשותפת הסופית':'הטבלה המשותפת'}</h3>${olTiers(G.tiers)}</div>
+    ${G.phase==='lobby'||!w?'':`<div><h3>${G.phase==='end'||G.phase==='vote'?'הרשימה האמיתית של':'הטבלה של'} ${esc(nm(w))}${w===me?' (את/ה)':''}</h3>${olTiers(personal(PL[w]))}</div>`}</div>`;
   $('#olbody').innerHTML=h;
+  if(G.phase==='rate')preload(G.order.slice(G.idx+1,G.idx+4));
+  if(G.phase==='final'&&G.fin)preload([...G.fin.sorted,...G.fin.rest]);
+  fxShow();
+  if(G.phase==='end')reveal(false);
 }
+const pre=new Set();
+const preload=ns=>ns.forEach(n=>{const u=LG[n]||IMG[n];if(u&&!pre.has(u)){pre.add(u);new Image().src=u}});
+
+// ---- who won the vote between the two ----
+let fxSeen=null, fxT=0;
+function fxShow(){
+  const f=G?.flash; if(!f)return;
+  const key=G.id+'/'+f.s; if(key===fxSeen)return; fxSeen=key;
+  const side=i=>{const t=i?f.y:f.x, vs=i?f.vy:f.vx;
+    const body=f.k==='tie'?`<div class="fxtier" style="background:${DEF[t][1]};color:${ink(DEF[t][1])}">${TL[t]}</div>`:pickHTML(t);
+    return `<div class="fxc ${f.w===i?'win':'lose'}">${body}<div class="fxn">${vs.length}</div><span class="fxv">${vs.map(id=>esc(nm(id))).join(', ')||'אף אחד'}</span></div>`};
+  const wn=f.w?f.y:f.x;
+  $('#fx').innerHTML=`<div class="fxbox"><p class="fxh">${f.k==='tie'?'שובר שוויון: '+esc(HE[f.n]):'מי עדיף? התוצאות'}</p>${side(0)}<div class="fxvs">מול</div>${side(1)}
+    <p class="fxt">${f.h?'⚖ הכרעת המארח: ':'🏆 '}${f.k==='tie'?`${esc(HE[f.n])} נכנס/ה לדרג ${TL[wn]}`:`${esc(HE[wn])} ניצח/ה!`}</p></div>`;
+  $('#fx').hidden=false; clearTimeout(fxT); fxT=setTimeout(()=>$('#fx').hidden=true,3600);
+}
+$('#fx').onclick=()=>{$('#fx').hidden=true};
+
+// ---- the big announcement: who has the best list ----
+let rvOn=false, rvSkip=false, rvNext=null, AC=null;
+const rvWait=ms=>rvSkip?Promise.resolve():new Promise(r=>{const t=setTimeout(r,ms);rvNext=()=>{clearTimeout(t);r()}});
+const scene=html=>{$('#rvst').innerHTML=html};
+const audio=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();return AC}catch(e){return null}};
+function drumroll(ms){ // noise hits that speed up and get louder
+  const c=audio(); if(!c)return;
+  const n=Math.floor(c.sampleRate*ms/1000), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+  for(let i=0,ph=0;i<n;i++){ph+=(12+16*i/n)/c.sampleRate;d[i]=(Math.random()*2-1)*Math.exp(-(ph%1)*14)*(.15+.55*i/n)}
+  const s=c.createBufferSource(), f=c.createBiquadFilter(); f.type='lowpass'; f.frequency.value=1100;
+  s.buffer=buf; s.connect(f).connect(c.destination); s.start();
+}
+function fanfare(){
+  const c=audio(); if(!c)return;
+  [[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.4],[783.99,.4],[523.25,.4]].forEach(([fr,dt])=>{
+    const o=c.createOscillator(), g=c.createGain(), t=c.currentTime+dt; o.type='triangle'; o.frequency.value=fr;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.03); g.gain.exponentialRampToValueAtTime(.001,t+1.8);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t+1.9);
+  });
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.createElement('canvas'), x=cv.getContext('2d'), W=cv.width=innerWidth, H=cv.height=innerHeight, t0=performance.now();
+  cv.className='rvconf'; $('#rv').append(cv);
+  const ps=Array.from({length:170},()=>({x:Math.random()*W,y:-Math.random()*H*.6,vx:Math.random()*4-2,vy:2+Math.random()*4,a:Math.random()*6,c:`hsl(${Math.random()*360|0},90%,60%)`}));
+  (function f(t){x.clearRect(0,0,W,H);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.a+=.12;x.fillStyle=p.c;x.fillRect(p.x,p.y,7,11*Math.abs(Math.sin(p.a)))}
+    if(t-t0<6000&&cv.isConnected)requestAnimationFrame(f);else cv.remove()})(t0);
+}
+async function reveal(again){
+  if(rvOn||!G||G.phase!=='end')return;
+  const key='avd26-rv-'+G.id+'-'+me;
+  if(!again&&localStorage.getItem(key))return; // seen it already on this device
+  try{localStorage.setItem(key,'1')}catch(e){}
+  rvOn=true; rvSkip=false; $('#fx').hidden=true;
+  const R=G.res||[], max=R[0]?.[1].length||0, win=R.filter(r=>max&&r[1].length===max), rest=R.filter(r=>!win.includes(r)).reverse();
+  const votes=R.reduce((s,r)=>s+r[1].length,0), k=n=>n===1?'קול אחד':n+' קולות', rank=r=>1+R.filter(o=>o[1].length>r[1].length).length;
+  const el=$('#rv'); el.className=''; el.hidden=false; $('#rvskip').hidden=false; $('#rvskip').focus();
+  scene(`<div class="rvl">הרגע שכולם חיכו לו…</div>`); await rvWait(2300);
+  scene(`<div class="rvl">מי בנה את הטבלה הכי טובה?</div><div class="rvs">${R.length} טבלאות · ${k(votes)}</div>`); await rvWait(3000);
+  if(rest.length){
+    scene(`<div class="rvs">סופרים את הקולות…</div><div id="rvlist"></div>`); await rvWait(1200);
+    for(const r of rest){
+      $('#rvlist').insertAdjacentHTML('beforeend',`<div class="rvrow"><em>#${rank(r)}</em><b>${esc(nm(r[0]))}</b><span class="rvbar"><i></i></span><span>${r[1].length}</span></div>`);
+      const bar=$('#rvlist').lastElementChild.querySelector('i'); requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.width=(R.length>1?r[1].length/(R.length-1)*100:0)+'%'}));
+      await rvWait(1500);
+    }
+    await rvWait(900);
+  }
+  if(!rvSkip)drumroll(3400);
+  scene(`<div class="rvdrum">${win.length>1?'והטבלאות הכי טובות הן של…':'והטבלה הכי טובה היא של…'}</div>`); await rvWait(3500);
+  if(win.length){
+    el.classList.add('won'); fanfare(); confetti();
+    const voters=win.flatMap(r=>r[1]).map(id=>esc(nm(id))).join(', ');
+    scene(`<div class="rvs">🏆 ${win.length>1?'תיקו בפסגה!':'המנצח/ת'}</div><div class="rvwin">${win.map(r=>esc(nm(r[0]))).join('<br>')}</div>
+      <div class="rvs">${k(max)}${voters?' · הצביעו: '+voters:''}</div>`);
+  } else scene(`<div class="rvl">אף אחד לא קיבל קולות 🤷</div>`);
+  $('#rvskip').hidden=true; rvSkip=false; await rvWait(1800);
+  $('#rvst').insertAdjacentHTML('beforeend',`<div class="rvbtns">${win.length?`<button class="olb" id="rvsee">לראות את הטבלה המנצחת</button>`:''}<button class="ghost" id="rvclose">סגירה</button></div>`);
+  const close=id=>{el.hidden=true;rvOn=false;el.querySelector('.rvconf')?.remove();if(id)viewId=id;olRender();if(id)$('.olgrid')?.scrollIntoView({behavior:'smooth'})};
+  $('#rvclose').onclick=()=>close(null); if($('#rvsee'))$('#rvsee').onclick=()=>close(win[0][0]); ($('#rvsee')||$('#rvclose')).focus();
+}
+$('#rvskip').onclick=()=>{rvSkip=true;rvNext?.()};
+
 
 $('#onl').onclick = ()=>{
   const on = document.body.classList.toggle('ol');
